@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>वाणी – Vaani</title>
+<meta name="claude:search" content="वाणी (Vaani): हिंदी, English और বাংলা में बोलकर चलने वाला सुरक्षा साथी।">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f1f6fa;--card:#ffffff;--card2:#f8fbfd;--ink:#0f2430;--mute:#5b7382;--line:#dbe7ef;
+ --mic:#0284c7;--mic-soft:rgba(2,132,199,.12);--amber:#d97706;--red:#dc2626;--redbg:#fef2f2;--ok:#16a34a;
+ --shadow:0 6px 24px rgba(15,36,48,.07);
+ color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#09151c;--card:#10222c;--card2:#152c38;--ink:#e7f2f8;--mute:#91aab8;--line:#203b49;
+ --mic:#38bdf8;--mic-soft:rgba(56,189,248,.14);--amber:#fbbf24;--red:#f87171;--redbg:#2b1113;--ok:#4ade80;
+ --shadow:0 8px 28px rgba(0,0,0,.35);
+ color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+ --bg:#09151c;--card:#10222c;--card2:#152c38;--ink:#e7f2f8;--mute:#91aab8;--line:#203b49;
+ --mic:#38bdf8;--mic-soft:rgba(56,189,248,.14);--amber:#fbbf24;--red:#f87171;--redbg:#2b1113;--ok:#4ade80;
+ --shadow:0 8px 28px rgba(0,0,0,.35);
+ color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:'Inter','Noto Sans Devanagari','Noto Sans Bengali',system-ui,sans-serif;
+ min-height:100vh;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(28px + env(safe-area-inset-bottom,0px));
+ display:flex;justify-content:center;transition:background .3s ease;
+}
+body.emg{background:var(--redbg)}
+main{width:100%;max-width:460px}
+
+/* Header */
+.top{display:flex;align-items:center;gap:10px;padding:2px 2px 6px}
+.logo{width:40px;height:40px;flex:none;filter:drop-shadow(0 3px 8px rgba(2,132,199,.25))}
+.top-info{flex:1;min-width:0}
+h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.02em}
+.sub{font-size:12px;color:var(--mute);margin-top:1px}
+.icon-btn{
+ width:36px;height:36px;border-radius:12px;border:1px solid var(--line);
+ background:var(--card);color:var(--ink);font-size:15px;cursor:pointer;
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ box-shadow:0 2px 6px rgba(0,0,0,.04);transition:transform .15s;
+}
+.icon-btn:active{transform:scale(.94)}
+
+/* Language & Status Bar */
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 8px;background:var(--card);padding:4px;border-radius:14px;border:1px solid var(--line)}
+.langs button{
+ padding:8px 4px;border-radius:10px;border:0;background:transparent;color:var(--mute);
+ font:600 14px inherit;font-family:inherit;cursor:pointer;transition:all .2s;
+}
+.langs button[aria-pressed=true]{background:var(--mic);color:#fff;box-shadow:0 2px 8px rgba(2,132,199,.28)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;margin-bottom:8px;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.pill.zs{color:var(--ok)}
+.bar button{
+ font:600 11.5px inherit;font-family:inherit;background:var(--card);border:1px solid var(--line);
+ border-radius:999px;padding:5px 12px;color:var(--ink);cursor:pointer;transition:all .2s;
+}
+.bar button.live{background:var(--red);border-color:var(--red);color:#fff}
+
+/* Voice Stand */
+.stand{
+ background:var(--card);border:1px solid var(--line);border-radius:22px;
+ padding:20px 14px 16px;text-align:center;box-shadow:var(--shadow);
+}
+#orb{
+ width:136px;height:136px;border-radius:50%;border:0;
+ background:linear-gradient(145deg,#0ea5e9,#0369a1);color:#fff;
+ font:700 15px inherit;font-family:inherit;cursor:pointer;
+ display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ box-shadow:0 10px 26px rgba(2,132,199,.32);transition:transform .2s,background .2s;
+}
+#orb:active{transform:scale(.96)}
+#orb:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#orb svg{width:38px;height:38px}
+#orb.listen{animation:p 1.6s infinite}
+#orb.speak{background:linear-gradient(145deg,#f59e0b,#b45309);animation:b .6s infinite alternate}
+#orb.sos{background:linear-gradient(145deg,#ef4444,#b91c1c);box-shadow:0 10px 26px rgba(220,38,38,.36)}
+@keyframes b{to{transform:scale(1.06)}}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(14,165,233,.5)}80%,100%{box-shadow:0 0 0 24px rgba(14,165,233,0)}}
+.wave{display:flex;justify-content:center;align-items:center;gap:5px;height:24px;margin-top:12px}
+.wave i{width:4px;height:5px;border-radius:3px;background:var(--mic);opacity:.45;transition:opacity .2s}
+.wave.l i{opacity:1;animation:w 1.2s infinite ease-in-out}
+.wave.s i{opacity:1;background:var(--amber);animation:w .5s infinite ease-in-out}
+.wave i:nth-child(2){animation-delay:.12s}.wave i:nth-child(3){animation-delay:.24s}.wave i:nth-child(4){animation-delay:.36s}.wave i:nth-child(5){animation-delay:.48s}
+@keyframes w{0%,100%{height:5px}50%{height:22px}}
+@media (prefers-reduced-motion:reduce){#orb.speak,.wave i,#orb.listen{animation:none!important}}
+#st{margin-top:8px;font-size:14px;font-weight:600;color:var(--ink);min-height:20px}
+.stand-actions{display:flex;justify-content:center;gap:12px;margin-top:6px}
+#vt{background:var(--mic-soft);border:0;color:var(--mic);font:600 12.5px inherit;font-family:inherit;padding:5px 12px;border-radius:999px;cursor:pointer}
+#dg{margin-top:6px;font-size:11px;color:var(--mute)}
+#fb{display:none;margin-top:12px;text-align:left;background:var(--card2);padding:10px;border-radius:14px;border:1px solid var(--line)}
+.fb-row{display:flex;gap:8px;margin-top:6px}
+.fb-row input{flex:1;margin:0}
+.fb-row button{width:auto;margin:0;padding:10px 16px;font-size:14px}
+
+/* Emergency Card */
+.sos{display:none;margin-top:12px;background:var(--card);border:2px solid var(--red);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.sos.on{display:block}
+.sos-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sos h2{margin:0;font-size:17px;color:var(--red);display:flex;align-items:center;gap:6px}
+.loc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card2);padding:8px 10px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}
+.loc-row button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 9px;font:600 12px inherit;cursor:pointer;flex:none}
+.sos-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btn{
+ display:flex;align-items:center;justify-content:center;gap:6px;width:100%;text-align:center;text-decoration:none;
+ border:0;border-radius:12px;padding:12px 10px;margin-top:8px;font:600 14.5px inherit;font-family:inherit;
+ background:var(--red);color:#fff;cursor:pointer;transition:transform .12s;
+}
+.btn:active{transform:scale(.98)}
+.sos-grid .btn{margin-top:0}
+.btn.alt{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.sm{padding:9px 10px;font-size:13px;margin-top:6px}
+.script-box{margin-top:10px;padding:10px;background:var(--card2);border-radius:12px;border:1px solid var(--line)}
+.script{font-size:12.5px;color:var(--mute);line-height:1.5}
+.siren-on{background:#7f1d1d!important;color:#fff!important;border-color:#7f1d1d!important;animation:b .4s infinite alternate}
+
+/* Sensor */
+
+/* Forms & Info Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:10px;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{font-size:13.5px;line-height:1.55;color:var(--mute);margin:0 0 6px}
+.card ul{padding-left:18px;margin:0}.card li{font-size:13.5px;line-height:1.6;color:var(--ink);margin-bottom:8px}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin:10px 0 4px}
+input{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px inherit;font-family:inherit}
+input:focus{outline:2px solid var(--mic);border-color:transparent}
+.nn{margin-top:8px}
+.note{font-size:12px;color:var(--mute);margin-top:12px;line-height:1.55;padding:0 4px}
+.c-row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.c-head{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.c-del{border:0;background:transparent;color:var(--red);font:600 12px inherit;cursor:pointer;padding:2px 6px}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c-grid input{margin:0;padding:10px;font-size:14px}
+.toast{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:13.5px;font-weight:600;display:none}
+.toast.ok{display:block;background:#dcfce7;color:#166534;border:1px solid #86efac}
+.toast.warn{display:block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.perm-card{background:var(--card);border:1px solid var(--mic);border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 3px 12px rgba(2,132,199,.1)}
+.perm-card.hide{display:none}
+.perm-card p{margin:0;font-size:12.5px;color:var(--ink);line-height:1.4}
+.perm-card button{border:0;background:var(--mic);color:#fff;border-radius:10px;padding:8px 12px;font:600 12.5px inherit;cursor:pointer;flex:none}
+.chat-call{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:var(--red);color:#fff;text-decoration:none;border-radius:10px;padding:7px 12px;font:700 13px inherit}
+
+/* Tabs */
+.tab{display:none}.tab.on{display:block}
+
+/* Clean Top Navigation Bar (immune to bottom overlays) */
+nav{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+ background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;
+ margin:8px 0 12px;box-shadow:0 3px 12px rgba(15,36,48,.06);
+}
+nav button{
+ border:0;background:transparent;color:var(--mute);padding:8px 4px;border-radius:12px;
+ font:600 12px inherit;font-family:inherit;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;gap:6px;
+ transition:all .2s;
+}
+nav button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav button[aria-selected=true]{background:var(--mic);color:#fff;box-shadow:0 2px 8px rgba(2,132,199,.28)}
+.disc-card{border-left:4px solid var(--amber)}
+.pg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pg-back{border:1px solid var(--line);background:var(--card);color:var(--mic);border-radius:10px;padding:6px 12px;font:600 12.5px inherit;cursor:pointer}
+.cnt-badge{background:var(--mic-soft);color:var(--mic);border-radius:999px;padding:3px 10px;font:700 12px inherit}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 7 9v13c0 11 7 19 17 23 10-4 17-12 17-23V9z" fill="#0284c7"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M14 24v0M19 19v10M24 14v20M29 19v10M34 24v0"/></g></svg>
+<div class="top-info"><h1>वाणी · Vaani</h1><div class="sub" data-i="sub"></div></div>
+<button class="icon-btn" id="spkBtn" aria-label="Toggle speaker">🔊</button>
+<button class="icon-btn" id="thm" aria-label="Toggle theme">🌙</button>
+</div>
+
+<div class="langs" role="group" aria-label="Language">
+<button data-l="en">English</button><button data-l="hi">हिंदी</button><button data-l="bn">বাংলা</button>
+</div>
+<div class="bar">
+ <div style="display:flex;gap:6px;flex-wrap:wrap">
+  <span class="pill" id="bl"></span>
+  <span class="pill zs" data-i="zero"></span>
+ </div>
+ <button id="bm" aria-label="Live"></button>
+</div>
+
+<nav aria-label="Primary Navigation">
+<button id="b3" aria-selected="true">
+ <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>
+ <span data-i="tn3"></span>
+</button>
+<button id="b1">
+ <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+ <span data-i="tn1"></span>
+</button>
+<button id="b2">
+ <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>
+ <span data-i="tn2"></span>
+</button>
+</nav>
+
+<section class="tab" id="t3">
+<div class="perm-card" id="permCard">
+ <p id="permTxt"></p>
+ <button id="permBtn" type="button"></button>
+</div>
+<div class="stand">
+<button id="orb" aria-label="Vaani">
+<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+<span id="ot"></span></button>
+<div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="st" aria-live="polite"></div>
+<div class="stand-actions"><button id="vt" data-i="vt"></button></div>
+<div id="dg"></div>
+<div id="fb">
+ <label for="fi" data-i="fph" style="margin-top:0"></label>
+ <div class="fb-row">
+  <input id="fi" autocomplete="off">
+  <button class="btn" id="fs" data-i="fsend" style="background:var(--mic)"></button>
+ </div>
+</div>
+</div>
+
+<div class="sos" id="sos">
+<div class="sos-head"><h2 id="sosTitle" data-i="sosT"></h2></div>
+<div class="loc-row"><div id="loc" class="sub" style="font-weight:600;color:var(--ink)"></div><button id="reloc" type="button" data-i="reloc"></button></div>
+<a class="btn" id="smsA" href="#contacts" data-i="smsAll"></a>
+<div id="smsList"></div>
+<div id="calls"></div>
+<div class="sos-grid">
+ <a class="btn" id="sosCall" href="tel:112" data-i="c112"></a>
+ <button class="btn alt" id="siren" type="button"></button>
+</div>
+<button class="btn ok" id="safe" data-i="safe"></button>
+<div class="script-box">
+ <div class="script" id="scr"></div>
+ <button class="btn alt sm" id="plays" data-i="play"></button>
+</div>
+</div>
+
+
+<button class="btn alt" id="sens"></button>
+</section>
+
+<section class="tab" id="t1">
+<div class="pg-head"><button class="pg-back" id="back1" type="button" data-i="backLive"></button><span class="cnt-badge" id="cntBadge">0 / 30</span></div>
+<div class="card"><h3 data-i="ctT"></h3><p data-i="ctD"></p>
+<label for="nm" data-i="nameL"></label><input id="nm" autocomplete="name"></div>
+<div id="contactRows"></div>
+<button class="btn alt" id="addContact" type="button" data-i="addC"></button>
+<div id="saveMsg" class="toast" role="status" aria-live="polite"></div>
+<button class="btn ok" id="save" data-i="save"></button>
+</section>
+
+<section class="tab" id="t2">
+<div class="pg-head"><button class="pg-back" id="back2" type="button" data-i="backLive"></button></div>
+<div class="card disc-card"><h3 data-i="discT"></h3><p data-i="note" style="color:var(--ink)"></p></div>
+<div class="card"><h3 data-i="abT"></h3><ul id="abl"></ul></div>
+</section>
+
+</main>
+
+
+<script>
+(function(){
+var L={
+hi:{n:'हिंदी',sr:'hi-IN',sub:'24x7 मदद और सेवा केंद्र',zero:'ज़ीरो-स्टोरेज',start:'वाणी चालू करो',stop:'बंद करो',lis:'सुन रही हूँ',idle:'बटन दबाओ और बोलो',hear:'बोलो, मैं सुन रही हूँ…',spk:'वाणी बोल रही है…',nomic:'माइक की अनुमति नहीं मिली। Chrome में खोलकर अनुमति दें।',nosr:'इस ब्राउज़र में सुनना उपलब्ध नहीं। नीचे टाइप या कीबोर्ड 🎤 से बोलो।',vt:'🔊 आवाज़ जाँचो',novoice:'इस फ़ोन में इस भाषा की आवाज़ नहीं मिली। Settings → Text-to-speech में डाउनलोड करें।',vtm:'अगर तुम मेरी आवाज़ सुन पा रहे हो, तो सब ठीक है।',mS:'स्टैंडबाय',tap:'चालू करें',mhelp:'माइक उपलब्ध नहीं है। ⋮ मेनू से "Chrome में खोलें" चुनें और माइक को अनुमति दें। तब तक नीचे टाइप करें या कीबोर्ड 🎤 से बोलें।',fph:'यहाँ लिखें या कीबोर्ड 🎤 से बोलें',fsend:'भेजो',mice:'माइक या इंटरनेट में दिक्कत है। इंटरनेट चालू रखें।',got:'👂 आपकी बात सुन रही हूँ…',sensL:'📳 शेक/गिरने का सेंसर',on:'चालू',off:'बंद',sensMsg:'सेंसर चालू हो गया। फ़ोन को ज़ोर से 4 बार हिलाने पर इमरजेंसी चालू होगी, और गिरने पर पहले मैं पूछूँगी।',nosens:'इस ब्राउज़र में मोशन सेंसर उपलब्ध नहीं है।',sensDenied:'मोशन सेंसर की अनुमति नहीं मिली।',shkT:'फ़ोन ज़ोर से हिलाकर मदद माँगी गई',fallQ:'लगता है तुम गिर गए हो। क्या तुम ठीक हो? ठीक हो तो बोलो "ठीक हूँ"।',fallOk:'अच्छा हुआ, तुम ठीक हो। मैं यहीं हूँ।',fallT:'गिरने का पता चला और कोई जवाब नहीं मिला',nudge:['तुम वहाँ हो? मैं यहीं हूँ, कुछ भी बोल सकते हो।','कुछ पूछना या बताना हो तो बोलो, मैं सुन रही हूँ।'],mL:'सुन रही',mE:'इमरजेंसी',sosT:'🚨 इमरजेंसी मोड',smsAll:'💬 सबको SMS (लोकेशन के साथ)',smsOne:'💬 SMS: ',noContSms:'पहले "नंबर" टैब में कम से कम 1 भरोसेमंद नंबर सेव करें।',reloc:'🔄 अपडेट',sirenOn:'🔊 सायरन',sirenOff:'🔇 सायरन बंद',c112:'🚨 112 कॉल',safe:'✅ मैं सुरक्षित हूँ',play:'▶ कॉल पर वाणी का संदेश सुनो',locF:'📍 लोकेशन ढूँढ रही हूँ…',locO:'📍 लोकेशन मिल गई',locN:'📍 लोकेशन नहीं मिली (SMS फिर भी जाएगा)',nameL:'आपका नाम (अलर्ट में बोला जाएगा)',save:'सेव करो',saved:'✅ नंबर सेव हो गए! अब आप वाणी का इस्तेमाल कर सकते हैं।',need3:'✅ सेव हो गया! अब आप किसी भी सेव नाम से कॉल कर सकते हैं।',tn1:'नंबर',tn2:'डिटेल्स',tn3:'वाणी',tn4:'हेल्पलाइन',hlT:'📞 सभी हेल्पलाइन और बैंक नंबर',hlD:'इमरजेंसी, साइबर क्राइम, गैस लीक और प्रमुख बैंकों के ऑफ़िशियल नंबर—एक टैप में कॉल करें।',hlPh:'खोजें (जैसे साइबर, फायर, SBI, गैस...)',hlCats:{all:'सभी',emg:'🚨 इमरजेंसी',gas:'🔥 गैस/LPG',bank:'🏦 बैंक',civic:'🛡️ नागरिक'},hlReply:function(name,num,auto){return 'यह रहा '+name+' का नंबर: '+num+'।'+(auto?' मैं अभी कॉल कनेक्ट करने की कोशिश कर रही हूँ।':' नीचे दिए बटन से तुरंत कॉल करें।')},ctT:'30 भरोसेमंद नंबर (नाम + नंबर)',ctD:'यहाँ 30 लोगों के नाम और नंबर जोड़ें। किसी का भी नाम बोलने पर वाणी सीधे डायलर पर कॉल लगा देगी।',addC:'➕ नया नंबर जोड़ें',numL:'नंबर',cname:'नाम (जैसे माँ, भाई, दोस्त)',backLive:'← 🎙️ लाइव वाणी पर जाएं',discT:'⚠️ डिस्क्लेमर (24x7 मदद व 24–48 घंटे सपोर्ट नियम)',abT:'वाणी के बारे में',ab:['वाणी एक 24x7 लाइव वॉइस हेल्प असिस्टेंट है—सिर्फ़ माइक पर बोलिए और तुरंत मदद पाइए।','बैकग्राउंड में 90+ ऑफ़िशियल हेल्पलाइन नंबर (पुलिस 100, फायर 101, एम्बुलेंस 108, साइबर क्राइम 1930, महिला 181/1091, वकील/कोर्ट NALSA 15100, गैस, बिजली, रेलवे, किसान, स्कूल/यूनिवर्सिटी, टेलीकॉम, बैंक व कार सपोर्ट) जुड़े हैं।','नंबर पेज पर आप 30 भरोसेमंद लोगों के नाम और नंबर सेव कर सकते हैं—किसी का भी नाम बोलने पर सीधा कॉल डायलर खुलता है।','भाषाएँ: हिंदी, English और বাংলা।','प्राइवेसी: कोई चैट या रिकॉर्डिंग सेव नहीं होती (ज़ीरो-स्टोरेज)। सिर्फ़ आपका नाम और 30 नंबर फ़ोन में सुरक्षित रहते हैं।','हिडन क्विक-ट्रिगर: स्क्रीन के निचले हिस्से पर 3 बार टैप करने से वाणी तुरंत लाइव हो जाती है (और Android APK में 3x पावर बटन हुक `onVaaniPowerTriplePress` भी तैयार है)।'],note:'वाणी 24x7 लोगों की मदद करने वाला वॉइस हेल्प व सेवा केंद्र है। इमरजेंसी में बोलने पर तुरंत 112, पुलिस, एम्बुलेंस, फायर, साइबर क्राइम या आपके सेव नंबर पर कॉल डायलर खुलता है। कस्टमर केयर व सरकारी शिकायतों पर संबंधित विभाग/बैंक के नियम अनुसार समाधान में 24 से 48 घंटे का समय लग सकता है। वेब ब्राउज़र चुपचाप कॉल/SMS नहीं भेज सकता, इसलिए डायलर में एक टैप ज़रूरी है; कृपया झूठा अलर्ट न चलाएँ।',chips:['🚨 इमरजेंसी मदद','⚖️ वकील / कानूनी मदद','💳 साइबर / बैंक फ्रॉड','🌐 भाषा बदलें'],permTxt:'🎙️ माइक, 🔊 स्पीकर और 📍 लोकेशन (ऐप में SMS/कॉल भी) एक साथ चालू करें:',permBtn:'अनुमति दें',permOk:'✅ सभी अनुमतियाँ सक्रिय हैं!',autoSmsSent:'📩 भरोसेमंद नंबरों को SMS अपने-आप भेज दिया गया।',who:'वाणी यूज़र',
+intro:function(n){return 'बोलिए, कौन सी मदद चाहिए?'},
+askHelp:'बताइए किस तरह की मदद चाहिए—पुलिस, एम्बुलेंस, फायर, साइबर क्राइम, गैस, बैंक, कार सपोर्ट या कोई सेव नंबर?',
+hello:['नमस्ते! मैं वाणी सेवा केंद्र हूँ। बताइए आपको किस चीज़ में मदद चाहिए—पुलिस, अस्पताल, वकील/कोर्ट, साइबर फ्रॉड, बैंक, गैस या बिजली?'],
+how:['मैं बिल्कुल ठीक और अलर्ट मोड में हूँ। तुम बताओ, तुम कैसे हो और सब ठीक है न?','एकदम बढ़िया! मैं तुम्हारी बात सुन रही हूँ, बताओ क्या चल रहा है?'],
+whoR:'मैं वाणी हूँ, तुम्हारी AI सुरक्षा साथी। मैं तुम्हारी हर स्थिति समझ सकती हूँ—सामान्य बातचीत से लेकर इमरजेंसी में लोकेशन, सायरन और भरोसेमंद नंबरों से कनेक्ट करने तक।',
+time:function(t){return 'अभी '+t+' हुए हैं।'},
+date:function(d){return 'आज '+d+' है।'},
+thanks:['कोई बात नहीं! मैं हर वक्त तुम्हारे साथ हूँ।','ख़ुशी हुई! कभी भी ज़रूरत हो तो बस बोल देना।'],
+joke:['टीचर ने पूछा, सबसे तेज़ चीज़ क्या है? बच्चा बोला, मेरा रिज़ल्ट, क्योंकि आते ही सबको पता चल जाता है।','मरीज़ बोला, डॉक्टर साहब, मुझे भूलने की बीमारी है। डॉक्टर बोले, कब से? मरीज़ बोला, कौन सी बीमारी?'],
+can:'मैं तुम्हारी बात सुन सकती हूँ, समय/तारीख/लोकेशन बता सकती हूँ, घबराहट में शांत कर सकती हूँ, और ख़तरे में बोलने पर तुरंत 112 या तुम्हारे भरोसेमंद नंबरों से कनेक्ट और SMS तैयार कर सकती हूँ।',
+fb:['मैं सिर्फ़ मदद और इमरजेंसी सेवा के लिए हूँ। कृपया अपनी समस्या बताइए—जैसे आग, पुलिस, एम्बुलेंस, साइबर क्राइम, वकील/कोर्ट, बैंक, गैस या बिजली—मैं तुरंत सही नंबर पर कॉल कनेक्ट कर दूँगी।'],
+bye:'ठीक है, मैं अभी बंद हो रही हूँ। जब भी ज़रूरत हो, बस माइक दबा देना। ध्यान रखना!',
+doing:['अभी तो मैं तुम्हारी आवाज़ पर पूरा ध्यान दे रही हूँ। तुम बताओ, सब ठीक है न?','मैं अलर्ट हूँ और तुम्हारे साथ हूँ। तुम अभी कहाँ हो और क्या कर रहे हो?'],
+gm:['शुभ दिन! आपका दिन सुरक्षित और अच्छा रहे। कोई भी मदद चाहिए तो बोलना।','शुभ रात्रि! आराम से सोइए, मैं यहीं हूँ।'],
+sad:['सुनकर बुरा लगा। एक गहरी साँस लो—4 सेकंड अंदर लो, 4 सेकंड रोको, और धीरे से छोड़ो। मैं तुम्हारे साथ हूँ, चाहो तो बताओ क्या हुआ, या कहो तो मैं किसी अपने से कनेक्ट कर दूँ।','घबराओ मत, तुम अकेले नहीं हो। आराम से बताओ क्या परेशानी है, मैं सुन रही हूँ।'],
+emg:function(h){return 'ठीक है, तुम वहीं रुको, घबराओ मत। मैं अभी देख रही हूँ और लोकेशन के साथ अलर्ट तैयार कर रही हूँ।'+(h?' अगर कॉल कनेक्ट करना है तो बोलो "कॉल करो", या नीचे बटन दबाओ।':' पहले नंबर टैब में कम से कम 1 नंबर भर दो, या नीचे 112 दबाओ।')},
+connectTry:function(name){return 'ठीक है, वेट करो। मैं अभी '+name+' से कनेक्ट करने की कोशिश कर रही हूँ।'},
+noConnect:'अभी कोई भरोसेमंद नंबर सेव नहीं है, इसलिए मैं 112 इमरजेंसी पर कनेक्ट करने की कोशिश कर रही हूँ।',
+safeEnd:'बहुत बढ़िया कि तुम सुरक्षित हो! अगर किसी को अलर्ट भेजा था, तो उन्हें भी बता देना कि अब सब ठीक है।',
+followTip:'अगर लग रहा है कोई पीछा कर रहा है, तो सुनसान रास्ते से हटकर तुरंत किसी भीड़ वाली जगह, दुकान या गार्ड के पास जाओ। फ़ोन हाथ में रखो—कहो तो मैं अभी कॉल कनेक्ट कर दूँ?',
+lostTip:'रास्ता भटकने पर घबराओ मत। किसी सुरक्षित दुकान या पेट्रोल पंप के पास रुको। मैं तुम्हारी लोकेशन निकाल रही हूँ—कहो तो घर पर कॉल या SMS कनेक्ट कर दूँ?',
+medTip:'अगर चोट लगी है या तबीयत ज़्यादा खराब है, तो बैठ जाओ और गहरी साँस लो। कहो तो मैं अभी 108 एम्बुलेंस या तुम्हारे भरोसेमंद नंबर पर कॉल कनेक्ट कर दूँ?',
+fireTip:'आग या गैस लीक होने पर तुरंत खुली हवा में बाहर निकलो, लिफ्ट या बिजली के स्विच मत छूना। कहो तो मैं 112 पर कॉल लगा दूँ?',
+g:['पीछा किए जाने का ख़तरा','एक्सीडेंट या चोट','कहीं फँस जाने की स्थिति','हमले या लूट का ख़तरा','गंभीर इमरजेंसी'],
+sms:function(n,w,g,k){return '🚨 अर्जेंट इमरजेंसी\nमैं वाणी बोल रही हूँ। '+n+' मुसीबत में फँसे हैं।\nउन्होंने कहा: "'+w+'"\nस्थिति: '+g+'\n'+(k?'लोकेशन: '+k:'लोकेशन नहीं मिली।')+'\nकृपया जल्दी पहुँचिए और उन्हें कॉल कीजिए।'},
+cs:function(n){return 'मैं वाणी बोल रही हूँ। '+n+' इस समय मुसीबत में फँसे हैं। कृपया जितना जल्दी हो सके उनकी लोकेशन पर पहुँचिए और उनसे संपर्क कीजिए।'},
+tst:'यह सिर्फ़ टेस्ट है, किसी को कुछ नहीं भेजा गया। असली इमरजेंसी में कॉल पर वाणी यह बोलेगी:'},
+
+en:{n:'English',sr:'en-IN',sub:'24x7 Help & Seva Kendra',zero:'Zero-storage',start:'Start Vaani',stop:'Stop',lis:'Listening',idle:'Tap and start speaking',hear:'Speak, I am listening…',spk:'Vaani is speaking…',nomic:'Microphone permission denied. Open in Chrome and allow the mic.',nosr:'Voice input is not available here. Type below or use keyboard 🎤.',vt:'🔊 Test voice',novoice:'No voice for this language on this device. Download it in Settings → Text-to-speech.',vtm:'If you can hear me, everything is working fine.',mS:'Standby',tap:'Start Live',mhelp:'Mic is unavailable. If opened inside an app, tap ⋮ → Open in Chrome and allow the mic. Until then, type below.',fph:'Type here or use keyboard 🎤',fsend:'Send',mice:'Mic or internet issue. Keep internet active.',got:'👂 Hearing you…',sensL:'📳 Shake/fall sensor',on:'ON',off:'OFF',sensMsg:'Sensor is on. Shake hard 4 times for emergency, or I will check on you if you fall.',nosens:'Motion sensors are not available here.',sensDenied:'Motion sensor permission was denied.',shkT:'help asked by shaking the phone hard',fallQ:'It sounds like you fell. Are you okay? Say "I am okay".',fallOk:'Good, I am glad you are okay. I am right here.',fallT:'a fall was detected and there was no reply',nudge:['Are you there? I am right here, you can say anything.','If you need anything, just speak, I am listening.'],mL:'Listening',mE:'Emergency',sosT:'🚨 Emergency Mode',smsAll:'💬 SMS everyone (with location)',smsOne:'💬 SMS: ',noContSms:'Please save at least 1 trusted number in the Contacts tab first.',reloc:'🔄 Retry GPS',sirenOn:'🔊 Siren',sirenOff:'🔇 Stop Siren',c112:'🚨 Call 112',safe:'✅ I am safe',play:'▶ Hear Vaani’s call message',locF:'📍 Finding location…',locO:'📍 Location found',locN:'📍 Location unavailable (SMS still works)',nameL:'Your name (spoken in alerts)',save:'Save',saved:'✅ Saved! You can now use Vaani.',need3:'✅ Saved! You can now call any saved contact by name.',tn1:'Contacts',tn2:'Details',tn3:'Vaani',tn4:'Helplines',hlT:'📞 All Helplines & Bank Support',hlD:'Official emergency, cyber crime, LPG gas, and major bank customer care numbers—tap to call.',hlPh:'Search (e.g. Cyber, Fire, SBI, Gas...)',hlCats:{all:'All',emg:'🚨 Emergency',gas:'🔥 Gas/LPG',bank:'🏦 Banks',civic:'🛡️ Civic'},hlReply:function(name,num,auto){return 'Here is the '+name+' number: '+num+'.'+(auto?' I am trying to connect your call right now.':' Tap the call button below.')},ctT:'Up to 30 Trusted Contacts',ctD:'Add up to 30 names and numbers. Speak any saved name and Vaani will open the dialer for them.',addC:'➕ Add Contact',numL:'Number',cname:'Name (e.g. Mom, Brother)',backLive:'← 🎙️ Back to Live Vaani',discT:'⚠️ Disclaimer (24x7 Help & 24–48 Hr Support)',abT:'About Vaani',ab:['Vaani is a voice-first AI safety companion. Tap once and speak naturally.','Say "help", "stuck", "emergency" or "connect someone": Emergency Mode opens with GPS, siren, SMS, and auto-connect dialer.','Languages: English, हिंदी, বাংলা.','Privacy: chats are never saved. Only your name and up to 30 trusted numbers stay on your phone.','Do not trigger false alerts.','Version 0.5 (Upgraded)'],note:'Vaani is a 24x7 voice-first Help & Seva Kendra. Speaking an emergency immediately opens the dialer for 112, Police, Ambulance, Fire, Cyber Crime, or your saved contacts. For non-emergency customer care or civic complaints, official resolution may take 24 to 48 hours depending on the department. Browsers require one tap in the dialer/SMS app; please do not trigger false alerts.',chips:['🚨 Emergency Help','⚖️ Legal / Lawyer','💳 Cyber / Bank Fraud','🌐 Change Language'],permTxt:'🎙️ Enable Mic, 🔊 Speaker & 📍 Location (plus SMS/Call in app):',permBtn:'Allow All',permOk:'✅ All permissions ready!',autoSmsSent:'📩 Emergency SMS sent automatically to trusted contacts.',who:'a Vaani user',
+intro:function(n){return 'Speak now, what help do you need?'},
+hello:['Hello! This is Vaani Help & Seva Kendra. Tell me what help you need—police, medical, legal/lawyer, cyber fraud, bank, gas, or electricity?'],
+how:['I am doing well and staying alert. How about you, is everything okay?','Great! I am right here with you. What is going on?'],
+whoR:'I am Vaani, your AI safety companion. I understand everyday talk as well as emergencies—preparing GPS alerts, sounding a siren, and connecting you to trusted contacts.',
+time:function(t){return 'It is '+t+' right now.'},
+date:function(d){return 'Today is '+d+'.'},
+thanks:['You are welcome! I am always here for you.','Glad to help! Let me know if you need anything else.'],
+joke:['The teacher asked, what is the fastest thing? A kid said, my exam result, because everyone knows it the moment it arrives.','A patient said, doctor, I keep forgetting things. The doctor asked, since when? The patient said, since when what?'],
+can:'I can chat, tell you the time, date, battery, or location, calm you down if stressed, and in danger connect you to 112 or your trusted contacts with GPS.',
+fb:['I am strictly for help and emergency support. Please tell me your issue—such as fire, police, ambulance, cyber crime, lawyer/court, bank, gas, or electricity—and I will connect you right away.'],
+bye:'Okay, stopping now. Tap the mic anytime you need me. Stay safe!',
+doing:['I am focused on listening to you right now. Where are you and is everything okay?','Just here keeping watch with you. What are you up to?'],
+gm:['Good morning! Have a safe and wonderful day.','Good night! Rest well, I am right here.'],
+sad:['I am sorry you feel that way. Take a slow breath in for 4 seconds, hold for 4, and breathe out. Tell me what happened, or ask me to call someone you trust.','You are not alone. Take a deep breath and tell me what is going on.'],
+emg:function(h){return 'Okay, stay right there and do not panic. I am checking right now and preparing your location alert.'+(h?' Say "call now" to connect, or tap a red button below.':' Add a number in Contacts first, or tap 112 below.')},
+connectTry:function(name){return 'Okay, wait a moment. I am trying to connect you to '+name+' right now.'},
+noConnect:'No trusted number is saved yet, so I am trying to connect you to 112 emergency.',
+safeEnd:'Glad you are safe! If you alerted anyone, let them know everything is fine now.',
+followTip:'If someone is following you, move toward a crowded, well-lit shop or security guard immediately. Keep your phone ready—should I connect a call now?',
+lostTip:'Stay calm if you are lost. Stop near a busy shop or fuel station. I am fetching your GPS—would you like me to connect a call or SMS to your family?',
+medTip:'If you are hurt or unwell, sit down somewhere safe and breathe slowly. Should I connect 108 ambulance or your trusted contact?',
+fireTip:'In case of fire or gas leak, move to open air right away and avoid lifts or switches. Should I dial 112?',
+g:['being followed','accident or injury','being stranded or trapped','an attack or robbery','serious emergency'],
+sms:function(n,w,g,k){return '🚨 URGENT EMERGENCY\nThis is Vaani. '+n+' is in trouble.\nThey said: "'+w+'"\nSituation: '+g+'\n'+(k?'Location: '+k:'Location unavailable.')+'\nPlease reach them quickly and call them.'},
+cs:function(n){return 'This is Vaani. '+n+' is in trouble right now. Please reach their location as quickly as possible and contact them.'},
+tst:'This is only a test, nothing was sent. In a real emergency Vaani will say this on the call:'},
+
+bn:{n:'বাংলা',sr:'bn-IN',sub:'২৪x৭ সাহায্য ও সেবা কেন্দ্র',zero:'জিরো-স্টোরেজ',start:'বাণী চালু করো',stop:'বন্ধ করো',lis:'শুনছি',idle:'বোতাম টিপে বলো',hear:'বলো, আমি শুনছি…',spk:'বাণী বলছে…',nomic:'মাইকের অনুমতি মেলেনি। Chrome-এ খুলে অনুমতি দাও।',nosr:'এই ব্রাউজারে শোনা যায় না। নিচে টাইপ করো বা কীবোর্ড 🎤 ব্যবহার করো।',vt:'🔊 আওয়াজ পরীক্ষা',novoice:'এই ফোনে এই ভাষার আওয়াজ নেই। Settings → Text-to-speech থেকে ডাউনলোড করো।',vtm:'আমার আওয়াজ শুনতে পেলে সব ঠিক আছে।',mS:'স্ট্যান্ডবাই',tap:'চালু করো',mhelp:'মাইক পাওয়া যাচ্ছে না। ⋮ মেনু থেকে Chrome-এ খোলো। ততক্ষণ নিচে টাইপ করো।',fph:'এখানে লেখো বা কীবোর্ড 🎤 দিয়ে বলো',fsend:'পাঠাও',mice:'মাইক বা ইন্টারনেটে সমস্যা আছে।',got:'👂 তোমার কথা শুনছি…',sensL:'📳 ঝাঁকুনি/পড়ে যাওয়ার সেন্সর',on:'চালু',off:'বন্ধ',sensMsg:'সেন্সর চালু হয়েছে। ৪ বার জোরে ঝাঁকালে জরুরি মোড চালু হবে, আর পড়ে গেলে আগে জিজ্ঞেস করব।',nosens:'এই ব্রাউজারে সেন্সর নেই।',sensDenied:'সেন্সরের অনুমতি মেলেনি।',shkT:'ফোন জোরে ঝাঁকিয়ে সাহায্য চাওয়া হয়েছে',fallQ:'মনে হচ্ছে তুমি পড়ে গেছ। তুমি ঠিক আছ? ঠিক থাকলে বলো "ঠিক আছি"।',fallOk:'ভালো, তুমি ঠিক আছ। আমি এখানেই আছি।',fallT:'পড়ে যাওয়া ধরা পড়েছে আর কোনো উত্তর মেলেনি',nudge:['তুমি আছো তো? আমি এখানেই আছি, যা খুশি বলতে পারো।','কিছু বলতে চাইলে বলো, আমি শুনছি।'],mL:'শুনছি',mE:'জরুরি',sosT:'🚨 জরুরি মোড',smsAll:'💬 সবাইকে SMS (লোকেশন সহ)',smsOne:'💬 SMS: ',noContSms:'আগে "নম্বর" ট্যাবে অন্তত ১টি বিশ্বস্ত নম্বর সেভ করো।',reloc:'🔄 আপডেট',sirenOn:'🔊 সাইরেন',sirenOff:'🔇 সাইরেন বন্ধ',c112:'🚨 ১১২ কল',safe:'✅ আমি নিরাপদ',play:'▶ কলে বাণীর বার্তা শোনো',locF:'📍 লোকেশন খুঁজছি…',locO:'📍 লোকেশন পাওয়া গেছে',locN:'📍 লোকেশন মেলেনি (SMS তবু যাবে)',nameL:'তোমার নাম (সতর্কবার্তায় বলা হবে)',save:'সেভ করো',saved:'✅ সেভ হয়েছে! এখন বাণী ব্যবহার করতে পারো।',need3:'✅ সেভ হয়েছে! এখন যেকোনো সেভ করা নামে কল করতে পারো।',tn1:'নম্বর',tn2:'বিবরণ',tn3:'বাণী',tn4:'হেল্পলাইন',hlT:'📞 সব হেল্পলাইন ও ব্যাংক নম্বর',hlD:'জরুরি, সাইবার ক্রাইম, গ্যাস লিক এবং প্রধান ব্যাংকের কাস্টমার কেয়ার নম্বর—এক ট্যাপে কল করুন।',hlPh:'খুঁজুন (যেমন সাইবার, ফায়ার, SBI, গ্যাস...)',hlCats:{all:'সব',emg:'🚨 জরুরি',gas:'🔥 গ্যাস/LPG',bank:'🏦 ব্যাংক',civic:'🛡️ নাগরিক'},hlReply:function(name,num,auto){return 'এই নিন '+name+' নম্বর: '+num+'।'+(auto?' আমি এখনই কল কানেক্ট করার চেষ্টা করছি।':' নিচের বোতামে ট্যাপ করে কল করুন।')},ctT:'৩০টি বিশ্বস্ত নম্বর (নাম + নম্বর)',ctD:'এখানে ৩০ জনের নাম ও নম্বর যোগ করো। কারও নাম বললেই বাণী সরাসরি ডায়ালারে কল করবে।',addC:'➕ নতুন নম্বর যোগ করো',numL:'নম্বর',cname:'নাম (যেমন মা, ভাই)',backLive:'← 🎙️ লাইভ বাণীতে ফিরুন',discT:'⚠️ ডিসক্লেমার (২৪x৭ সাহায্য ও ২৪–৪৮ ঘণ্টা সাপোর্ট)',abT:'বাণী সম্পর্কে',ab:['বাণী কথা বলে চলা AI নিরাপত্তা সঙ্গী।','বিপদে "সাহায্য", "বাঁচাও", "আটকে গেছি" বা "কানেক্ট করো" বললে জরুরি মোড খোলে এবং কল/SMS-এ কানেক্ট করে।','ভাষা: English, हिंदी, বাংলা।','গোপনীয়তা: চ্যাট সেভ হয় না। শুধু আপনার নাম ও ৩০টি পর্যন্ত বিশ্বস্ত নম্বর ফোনে থাকে।','ভুয়ো অ্যালার্ট চালিও না।','ভার্সন ০.৫ (আপগ্রেডেড)'],note:'বাণী ২৪x৭ মানুষের সাহায্যের জন্য একটি ভয়েস সেবা কেন্দ্র। জরুরি অবস্থায় বললে সাথে সাথে ১১২, পুলিশ, অ্যাম্বুলেন্স, ফায়ার বা সেভ করা নম্বরে ডায়ালার খুলে যায়। কাস্টমার কেয়ার ও সরকারি অভিযোগের সমাধানে সংশ্লিষ্ট দপ্তরের নিয়ম অনুযায়ী ২৪ থেকে ৪৮ ঘণ্টা সময় লাগতে পারে। দয়া করে ভুয়ো অ্যালার্ট চালাবেন না।',chips:['🚨 জরুরি সাহায্য','⚖️ আইনগত / উকিল','💳 সাইবার / ব্যাংক ফ্রড','🌐 ভাষা বদলাও'],permTxt:'🎙️ মাইক, 🔊 স্পিকার ও 📍 লোকেশন (অ্যাপে SMS/কল সহ) চালু করো:',permBtn:'অনুমতি দাও',permOk:'✅ সব অনুমতি চালু হয়েছে!',autoSmsSent:'📩 বিশ্বস্ত নম্বরে নিজে থেকেই SMS পাঠানো হয়েছে।',who:'বাণী ব্যবহারকারী',
+intro:function(n){return 'বলুন, কী সাহায্য লাগবে?'},
+askHelp:'বলুন কী ধরনের সাহায্য লাগবে—পুলিশ, অ্যাম্বুলেন্স, ফায়ার, সাইবার ক্রাইম, গ্যাস, ব্যাংক, কার সাপোর্ট নাকি সেভ করা নম্বর?',
+hello:['নমস্কার! আমি বাণী সেবা কেন্দ্র। বলুন আপনার কী সাহায্য লাগবে—পুলিশ, হাসপাতাল, উকিল/কোর্ট, সাইবার ফ্রড, ব্যাংক, গ্যাস বা বিদ্যুৎ?'],
+how:['আমি একদম ঠিক আছি ও সতর্ক আছি। তুমি কেমন আছো, সব ঠিক আছে তো?','দারুণ! আমি তোমার সাথেই আছি। কী চলছে বলো?'],
+whoR:'আমি বাণী, তোমার AI নিরাপত্তা সঙ্গী। সাধারণ কথা থেকে শুরু করে বিপদে লোকেশন, সাইরেন ও বিশ্বস্ত নম্বরে কানেক্ট করতে পারি।',
+time:function(t){return 'এখন '+t+'।'},
+date:function(d){return 'আজ '+d+'।'},
+thanks:['কোনো ব্যাপার না! আমি সবসময় তোমার পাশে আছি।','ভালো লাগল! আরও কিছু লাগলে বলো।'],
+joke:['শিক্ষক জিজ্ঞেস করলেন, সবচেয়ে দ্রুত জিনিস কী? ছাত্র বলল, আমার রেজাল্ট, কারণ আসতেই সবাই জেনে যায়।','রোগী বলল, ডাক্তারবাবু আমার ভুলে যাওয়ার রোগ হয়েছে। ডাক্তার বললেন, কবে থেকে? রোগী বলল, কী কবে থেকে?'],
+can:'আমি কথা বলতে পারি, সময়/তারিখ/ব্যাটারি বলতে পারি, আর বিপদে লোকেশন সহ ১১২ বা বিশ্বস্ত নম্বরে কল ও SMS কানেক্ট করতে পারি।',
+fb:['আমি শুধুমাত্র সাহায্য ও জরুরি সেবার জন্য। দয়া করে আপনার সমস্যা বলুন—যেমন আগুন, পুলিশ, অ্যাম্বুলেন্স, সাইবার ক্রাইম, উকিল/কোর্ট, ব্যাংক, গ্যাস বা বিদ্যুৎ—আমি সাথে সাথে কল কানেক্ট করে দেব।'],
+bye:'ঠিক আছে, এখন বন্ধ হচ্ছি। দরকার হলে বোতাম টিপো। সাবধানে থেকো!',
+doing:['এখন তোমার কথা মন দিয়ে শুনছি। তুমি এখন কোথায় আছো এবং সব ঠিক আছে তো?','তোমার সাথেই আছি, নজর রাখছি। কী করছো?'],
+gm:['শুভ সকাল! দিনটা ভালো ও নিরাপদ কাটুক।','শুভ রাত্রি! নিশ্চিন্তে ঘুমাও, আমি এখানেই আছি।'],
+sad:['শুনে খারাপ লাগল। ধীরে ৪ সেকেন্ড শ্বাস নাও, ৪ সেকেন্ড ধরে রাখো, তারপর ছাড়ো। আমি পাশে আছি—কী হয়েছে বলো, বা চাইলে কাউকে কল করে দিই।','ভয় পেয়ো না, তুমি একা নও। কী হয়েছে বলো, আমি শুনছি।'],
+emg:function(h){return 'ঠিক আছে, তুমি ওখানেই থাকো, ভয় পেয়ো না। আমি এখনই দেখছি এবং লোকেশন সহ সতর্কবার্তা তৈরি করছি।'+(h?' কল করতে বলো "কল করো", বা নিচের বোতাম টেপো।':' আগে নম্বর ট্যাবে নম্বর দাও, বা নিচে ১১২ টেপো।')},
+connectTry:function(name){return 'ঠিক আছে, একটু অপেক্ষা করো। আমি এখনই '+name+'-এর সাথে কানেক্ট করার চেষ্টা করছি।'},
+noConnect:'কোনো বিশ্বস্ত নম্বর সেভ করা নেই, তাই আমি ১১২ জরুরি নম্বরে কানেক্ট করার চেষ্টা করছি।',
+safeEnd:'ভালো যে তুমি নিরাপদ! কাউকে সতর্কবার্তা পাঠালে জানিয়ে দিও সব ঠিক আছে।',
+followTip:'মনে হলে কেউ পিছু নিয়েছে, নির্জন রাস্তা ছেড়ে ভিড়ের জায়গা, দোকান বা সিকিউরিটি গার্ডের কাছে যাও। বললে আমি এখনই কল কানেক্ট করে দিচ্ছি?',
+lostTip:'রাস্তা হারিয়ে ফেললে ভয় পেয়ো না। কোনো বড় দোকান বা পেট্রোল পাম্পের কাছে দাঁড়াও। আমি লোকেশন দেখছি—পরিবারকে কল বা SMS কানেক্ট করব?',
+medTip:'চোট লাগলে বা শরীর খারাপ লাগলে নিরাপদ জায়গায় বসে ধীরে শ্বাস নাও। বললে আমি ১০৮ অ্যাম্বুলেন্স বা তোমার বিশ্বস্ত নম্বরে কল কানেক্ট করে দিই?',
+fireTip:'আগুন বা গ্যাস লিক হলে সাথে সাথে খোলা জায়গায় বেরিয়ে এসো, লিফট বা সুইচ ছোঁবে না। ১১২-এ কল করব?',
+g:['পিছু নেওয়ার বিপদ','দুর্ঘটনা বা চোট','কোথাও আটকে থাকা','হামলা বা ডাকাতির বিপদ','গুরুতর জরুরি অবস্থা'],
+sms:function(n,w,g,k){return '🚨 জরুরি অবস্থা\nআমি বাণী বলছি। '+n+' বিপদে পড়েছেন।\nতিনি বলেছেন: "'+w+'"\nপরিস্থিতি: '+g+'\n'+(k?'লোকেশন: '+k:'লোকেশন পাওয়া যায়নি।')+'\nদয়া করে তাড়াতাড়ি পৌঁছান এবং কল করুন।'},
+cs:function(n){return 'আমি বাণী বলছি। '+n+' এখন বিপদে পড়েছেন। দয়া করে যত তাড়াতাড়ি সম্ভব লোকেশনে পৌঁছান এবং যোগাযোগ করুন।'},
+tst:'এটি শুধু টেস্ট, কাউকে কিছু পাঠানো হয়নি। আসল জরুরি অবস্থায় কলে বাণী এটি বলবে:'}
+};
+
+var $=function(i){return document.getElementById(i)};
+var cur='hi',active=false,speaking=false,emg=false,rec=null,mem={};
+function ld(k){try{return localStorage.getItem('vq_'+k)||mem[k]||''}catch(e){return mem[k]||''}}
+function sv(k,v){mem[k]=v;try{localStorage.setItem('vq_'+k,v)}catch(e){}}
+$('nm').value=ld('nm');
+var MAX_C=30,cDraft=[];
+function loadContactDraft(){
+ try{
+  var raw=ld('clist');
+  if(raw){cDraft=JSON.parse(raw);if(!Array.isArray(cDraft))cDraft=[]}
+ }catch(e){cDraft=[]}
+ if(!cDraft.length){
+  [1,2,3].forEach(function(i){
+   var n=ld('n'+i),m=ld('m'+i);
+   if(n||m)cDraft.push({name:m,n:n});
+  });
+ }
+ while(cDraft.length<3)cDraft.push({name:'',n:''});
+}
+function renderContactRows(){
+ var box=$('contactRows');box.innerHTML='';
+ cDraft.forEach(function(item,idx){
+  var row=document.createElement('div');row.className='c-row';
+  var hd=document.createElement('div');hd.className='c-head';
+  var sp=document.createElement('span');sp.textContent=(idx+1)+' / '+MAX_C;
+  hd.appendChild(sp);
+  if(cDraft.length>1){
+   var del=document.createElement('button');del.type='button';del.className='c-del';del.textContent='✕';
+   del.onclick=function(){cDraft.splice(idx,1);renderContactRows()};
+   hd.appendChild(del);
+  }
+  var gr=document.createElement('div');gr.className='c-grid';
+  var inpName=document.createElement('input');inpName.placeholder=L[cur].cname;inpName.value=item.name||'';inpName.autocomplete='off';
+  inpName.oninput=function(){cDraft[idx].name=inpName.value};
+  var inpNum=document.createElement('input');inpNum.type='tel';inpNum.inputMode='tel';inpNum.placeholder=L[cur].numL+' '+(idx+1);inpNum.value=item.n||'';
+  inpNum.oninput=function(){cDraft[idx].n=inpNum.value};
+  gr.appendChild(inpName);gr.appendChild(inpNum);
+  row.appendChild(hd);row.appendChild(gr);box.appendChild(row);
+ });
+ $('addContact').style.display=cDraft.length>=MAX_C?'none':'flex';
+ $('cntBadge').textContent=contacts().length+' / '+MAX_C;
+}
+loadContactDraft();
+$('addContact').onclick=function(){if(cDraft.length<MAX_C){cDraft.push({name:'',n:''});renderContactRows()}};
+function showToast(msg,ok){
+ var el=$('saveMsg');el.className='toast '+(ok?'ok':'warn');el.textContent=msg;
+}
+$('save').onclick=function(){
+ sv('nm',$('nm').value.trim());
+ var cleaned=cDraft.map(function(c){return{name:(c.name||'').trim(),n:(c.n||'').trim()}}).filter(function(c){return c.name||c.n});
+ try{sv('clist',JSON.stringify(cleaned))}catch(e){}
+ if(cleaned.length)cDraft=cleaned.slice();
+ while(cDraft.length<3)cDraft.push({name:'',n:''});
+ renderContactRows();ui();
+ var cnt=contacts().length;
+ showToast(cnt>=1?L[cur].saved:L[cur].need3,cnt>=1);
+ say(cnt>=1?L[cur].saved:L[cur].need3);
+ if(cnt>=1){setTimeout(function(){tab(3)},1100)}
+};
+function contacts(){
+ var o=[];
+ cDraft.forEach(function(c){
+  var n=(c.n||'').replace(/[^\d+]/g,'');
+  if(n.replace(/\D/g,'').length>=10)o.push({n:n,name:(c.name||'').trim()});
+ });
+ return o;
+}
+function uname(){return ld('nm')||L[cur].who}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+/* Theme toggle */
+var thmState=ld('theme')||'';
+function applyTheme(t){
+ thmState=t;
+ if(t){document.documentElement.setAttribute('data-theme',t)}else{document.documentElement.removeAttribute('data-theme')}
+ var isDark=t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+ $('thm').textContent=isDark?'☀️':'🌙';
+}
+$('thm').onclick=function(){
+ var isDark=thmState==='dark'||(!thmState&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches);
+ var next=isDark?'light':'dark';sv('theme',next);applyTheme(next);
+};
+applyTheme(thmState);
+
+/* Speaker sound effects & mute toggle */
+var spkOn=ld('spk')!=='0',fxCtx=null;
+function updateSpkUI(){$('spkBtn').textContent=spkOn?'🔊':'🔇'}
+$('spkBtn').onclick=function(){
+ spkOn=!spkOn;sv('spk',spkOn?'1':'0');updateSpkUI();
+ if(!spkOn&&'speechSynthesis' in window){try{speechSynthesis.cancel()}catch(e){}}
+ if(spkOn)playFx('start');
+};
+updateSpkUI();
+function playFx(kind){
+ if(!spkOn)return;
+ var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ try{
+  if(!fxCtx)fxCtx=new AC();
+  if(fxCtx.state==='suspended')fxCtx.resume();
+  var now=fxCtx.currentTime;
+  function tone(freq,start,dur,vol,type){
+   var o=fxCtx.createOscillator(),g=fxCtx.createGain();
+   o.type=type||'sine';o.frequency.setValueAtTime(freq,now+start);
+   g.gain.setValueAtTime(0.001,now+start);
+   g.gain.exponentialRampToValueAtTime(vol||0.12,now+start+0.02);
+   g.gain.exponentialRampToValueAtTime(0.001,now+start+dur);
+   o.connect(g);g.connect(fxCtx.destination);
+   o.start(now+start);o.stop(now+start+dur+0.02);
+  }
+  if(kind==='start'){tone(520,0,0.12,0.1);tone(780,0.1,0.16,0.1)}
+  else if(kind==='heard'){tone(660,0,0.09,0.08)}
+  else if(kind==='reply'){tone(587,0,0.08,0.07);tone(880,0.07,0.12,0.07)}
+  else if(kind==='sos'){tone(880,0,0.14,0.18,'triangle');tone(660,0.16,0.14,0.18,'triangle');tone(880,0.32,0.18,0.18,'triangle')}
+ }catch(e){}
+}
+
+function mode(){var b=$('bm');b.classList.toggle('live',active&&!emg);b.textContent=emg?'🚨 '+L[cur].mE:(active?'🔴 LIVE · '+L[cur].mL:'⚪ LIVE · '+L[cur].tap)}
+function ui(){
+ var t=L[cur];document.documentElement.lang=cur;
+ document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t[e.dataset.i]});
+ document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===cur)});
+ $('bl').textContent='🌐 '+t.n;$('ot').textContent=active?t.stop:t.start;
+ $('scr').textContent=t.cs(uname());
+ $('siren').textContent=sirenTimer?t.sirenOff:t.sirenOn;
+ renderContactRows();
+ sensUI();var ul=$('abl');ul.innerHTML='';t.ab.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
+ $('permTxt').textContent=t.permTxt;$('permBtn').textContent=t.permBtn;
+ if(!speaking)$('st').textContent=active?t.hear:t.idle;mode();
+}
+document.querySelectorAll('.langs button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
+function setLang(l){cur=l;ttsBad=false;ui();if(active){try{rec&&rec.abort()}catch(e){}setTimeout(startRec,400)}}
+
+function orb(c){$('orb').className=c;$('wave').className='wave '+(/speak/.test(c)?'s':/listen/.test(c)?'l':'')}
+
+/* ---------- आवाज़ (TTS) ---------- */
+function voice(){
+ var vs=speechSynthesis.getVoices(),sr=L[cur].sr.toLowerCase();
+ return vs.filter(function(v){return v.lang.replace('_','-').toLowerCase()===sr})[0]||vs.filter(function(v){return v.lang.toLowerCase().indexOf(sr.slice(0,2))===0})[0]||null;
+}
+var activeSpkBtn=null,speakGuard=null;
+function clearSpkBtn(){if(activeSpkBtn){activeSpkBtn.classList.remove('playing');activeSpkBtn.textContent='🔊';activeSpkBtn=null}}
+function stopSpeak(){
+ clearTimeout(speakGuard);clearSpkBtn();speaking=false;
+ if('speechSynthesis' in window){try{speechSynthesis.cancel()}catch(e){}}
+ orb(active?(emg?'listen sos':'listen'):(emg?'sos':''));
+ if(!speaking)$('st').textContent=active?L[cur].hear:L[cur].idle;
+ if(active)startRec();
+}
+function say(t,after,silent,btn){
+ if(!silent)$('st').textContent=t;
+ if(!spkOn||!('speechSynthesis' in window)||ttsBad){if(after)after();if(active)startRec();return}
+ if(!btn)playFx('reply');
+ var wasBusy=speaking||speechSynthesis.speaking||speechSynthesis.pending;
+ if(wasBusy){try{speechSynthesis.cancel()}catch(e){}}
+ clearTimeout(speakGuard);clearSpkBtn();
+ if(btn){activeSpkBtn=btn;btn.classList.add('playing');btn.textContent='⏹️'}
+ speaking=true;try{rec&&rec.abort()}catch(e){}
+ orb('speak');$('st').textContent=L[cur].spk;
+ var parts=t.replace(/([।.?!])\s+/g,'$1\n').split('\n').filter(Boolean);
+ if(!parts.length)parts=[t];
+ var v=voice(),started=false,i=0,tries=0,att=0;
+ function arm(){
+  clearTimeout(speakGuard);
+  speakGuard=setTimeout(function(){
+   if(started)return;
+   try{speechSynthesis.cancel()}catch(e){}
+   if(tries++<1){att++;v=null;i=0;arm();next()}
+   else{ttsBad=true;$('st').textContent=L[cur].novoice;fin()}
+  },3000);
+ }
+ function fin(){
+  clearTimeout(speakGuard);clearSpkBtn();speaking=false;
+  orb(active?(emg?'listen sos':'listen'):(emg?'sos':''));ui();
+  if(after)after();
+  if(active){startRec();nudge()}
+ }
+ function next(){
+  if(i>=parts.length)return fin();
+  var a=att,u=new SpeechSynthesisUtterance(parts[i++]);
+  u.lang=L[cur].sr;if(v)u.voice=v;u.rate=0.98;u.pitch=1.02;
+  u.onstart=function(){if(a!==att)return;started=true;clearTimeout(speakGuard)};
+  u.onend=function(){if(a===att)next()};
+  u.onerror=function(){
+   if(a!==att)return;
+   if(started){next()}
+   else{clearTimeout(speakGuard);if(tries++<1){att++;v=null;i=0;arm();next()}else{ttsBad=true;$('st').textContent=L[cur].novoice;fin()}}
+  };
+  try{speechSynthesis.resume()}catch(e){}
+  speechSynthesis.speak(u);
+ }
+ arm();
+ if(wasBusy){setTimeout(next,80)}else{next()}
+}
+
+/* ---------- Native Android / App Bridge & 1-Tap Permission Setup ---------- */
+function getNative(){return window.VaaniNative||window.Android||null}
+function requestAllPermissions(silent){
+ var nat=getNative();
+ if(nat&&typeof nat.requestPermissions==='function'){
+  try{nat.requestPermissions()}catch(e){}
+ }
+ /* Unlock Speaker AudioContext & TTS */
+ try{
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(AC){if(!fxCtx)fxCtx=new AC();if(fxCtx.state==='suspended')fxCtx.resume()}
+  if('speechSynthesis' in window)speechSynthesis.getVoices();
+ }catch(e){}
+ /* Request Location */
+ try{
+  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(){},function(){},{timeout:5000});
+ }catch(e){}
+ /* Request Mic & start */
+ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+   stream.getTracks().forEach(function(tr){tr.stop()});
+   $('permCard').classList.add('hide');
+   sv('perm_ok','1');
+   if(!silent){playFx('start');if(!active)turnOn()}
+  }).catch(function(){
+   if(!silent)micDenied();
+  });
+ }else{
+  $('permCard').classList.add('hide');
+  if(!silent&&!active)turnOn();
+ }
+}
+$('permBtn').onclick=function(){requestAllPermissions(false)};
+if(getNative()){requestAllPermissions(true);$('permCard').classList.add('hide')}
+else if(ld('perm_ok')==='1'){$('permCard').classList.add('hide')}
+
+/* ---------- Official Helplines & Bank Support Directory ---------- */
+var HL=[
+ {ico:'🚨',c:'emg',n:'112',hi:'राष्ट्रीय इमरजेंसी (ऑल-इन-वन)',en:'National Emergency (All-in-One)',bn:'জাতীয় জরুরি নম্বর',sub:'Police / Fire / Ambulance',kw:/\b112\b|national emergency/i,auto:true},
+ {ico:'🚔',c:'emg',n:'100',hi:'पुलिस कंट्रोल रूम',en:'Police Control Room',bn:'পুলিশ কন্ট্রোল রুম',sub:'24x7 Police Help',kw:/\bpolice\b|\b100\b|पुलिस|थाना|পুলিশ|থানা/i,auto:true},
+ {ico:'🚒',c:'emg',n:'101',hi:'फायर ब्रिगेड (अग्निशमन)',en:'Fire Brigade',bn:'ফায়ার ব্রিগেড (দমকল)',sub:'Fire Emergency',kw:/\bfire\b|fire brigade|\b101\b|\baag\b|damkal|आग|फायर|अग्निशमन|दुकान में आग|আগুন|দমকল|ফায়ার/i,auto:true},
+ {ico:'🚑',c:'emg',n:'108',hi:'एम्बुलेंस / मेडिकल इमरजेंसी',en:'Ambulance / Medical Emergency',bn:'অ্যাম্বুলেন্স / মেডিকেল জরুরি',sub:'Disaster & Medical',kw:/ambulance|hospital|doctor|medical|\b108\b|\b102\b|एम्बुलेंस|एंबुलेंस|अस्पताल|हॉस्पिटल|डॉक्टर|मेडिकल|অ্যাম্বুলেন্স|হাসপাতাল/i,auto:true},
+ {ico:'💻',c:'emg',n:'1930',hi:'साइबर क्राइम हेल्पलाइन',en:'Cyber Crime Helpline',bn:'সাইবার ক্রাইম হেল্পলাইন',sub:'Online Fraud / UPI Scam',kw:/cyber|scam|fraud|upi|hack|पैसे कट|फ्रॉड|ठगी|साइबर|ऑनलाइन|\b1930\b|সাইবার|প্রতারণা|হ্যাক/i,auto:true},
+ {ico:'👩',c:'emg',n:'181',hi:'महिला घरेलू हिंसा हेल्पलाइन',en:'Women Domestic Abuse Helpline',bn:'মহিলা পারিবারিক সহিংসতা হেল্পলাইন',sub:'24x7 Women Support',kw:/\b181\b|domestic|beat|abuse|घरेलू हिंसा|मारपीट|पीट रहा|पीट रहे|घरवाले|फ़ैमिली|फैमिली|दहेज/i,auto:true},
+ {ico:'👩',c:'emg',n:'1091',hi:'महिला हेल्पलाइन',en:'Women Helpline',bn:'মহিলা হেল্পলাইন',sub:'Women Distress (Also 181)',kw:/women|\b1091\b|\b181\b|महिला|लड़की|মহিলা/i,auto:true},
+ {ico:'🧒',c:'emg',n:'1098',hi:'चाइल्ड हेल्पलाइन',en:'Child Helpline',bn:'চাইল্ড হেল্পলাইন',sub:'Children in Distress',kw:/child|\b1098\b|बच्चा|चाइल्ड|শিশু/i,auto:true},
+ {ico:'🔥',c:'gas',n:'1906',hi:'LPG गैस लीक इमरजेंसी',en:'LPG Gas Leak Emergency',bn:'LPG গ্যাস লিক জরুরি',sub:'All-India 24x7 Gas Leak',kw:/gas leak|lpg leak|gas smell|\b1906\b|गैस लीक|सिलेंडर लीक|गैस की बदबू|गैस निकल|গ্যাস লিক|গ্যাসের গন্ধ/i,auto:true},
+ {ico:'🔥',c:'gas',n:'18002333555',hi:'इंडेन गैस (Indane LPG) सपोर्ट',en:'Indane Gas Customer Care',bn:'ইন্ডেন গ্যাস কাস্টমার কেয়ার',sub:'IndianOil Toll-Free',kw:/indane|इंडेन|ইন্ডেন|गैस सिलेंडर|gas cylinder|lpg/i,auto:true},
+ {ico:'🔥',c:'gas',n:'18002333555',hi:'HP गैस (HP Gas) सपोर्ट',en:'HP Gas Customer Care',bn:'HP গ্যাস কাস্টমার কেয়ার',sub:'Hindustan Petroleum Toll-Free',kw:/hp gas|एचपी गैस/i,auto:true},
+ {ico:'🔥',c:'gas',n:'1800224344',hi:'भारत गैस (Bharat Gas) सपोर्ट',en:'Bharat Gas Customer Care',bn:'ভারত গ্যাস কাস্টমার কেয়ার',sub:'BPCL Toll-Free',kw:/bharat gas|भारत गैस|ভারত গ্যাস/i,auto:true},
+ {ico:'🚆',c:'civic',n:'139',hi:'रेलवे हेल्पलाइन और सुरक्षा',en:'Indian Railways Helpline',bn:'রেলওয়ে হেল্পলাইন',sub:'Enquiry & Rail Security',kw:/railway|train|\b139\b|रेलवे|ट्रेन|রেল/i,auto:true},
+ {ico:'🛣️',c:'civic',n:'1033',hi:'नेशनल हाईवे रोड एक्सीडेंट',en:'Highway Road Accident',bn:'হাইওয়ে রোড অ্যাক্সিডেন্ট',sub:'NHAI Emergency',kw:/highway|\b1033\b|हाईवे/i,auto:true},
+ {ico:'📞',c:'civic',n:'1078',hi:'आपदा प्रबंधन (NDMA / NDRF)',en:'Disaster Management (NDMA)',bn:'দুর্যোগ ব্যবস্থাপনা',sub:'Flood / Earthquake',kw:/disaster|earthquake|flood|ndrf|ndma|भूकंप|बाढ़|आपदा|ভূমিকম্প|বন্যা/i,auto:true},
+ {ico:'📞',c:'civic',n:'1915',hi:'राष्ट्रीय उपभोक्ता हेल्पलाइन',en:'National Consumer Helpline',bn:'জাতীয় উপভোক্তা হেল্পলাইন',sub:'Consumer Complaints',kw:/consumer|\b1915\b|उपभोक्ता|ক্রেতা/i,auto:true},
+ {ico:'📞',c:'civic',n:'1363',hi:'टूरिस्ट हेल्पलाइन',en:'Tourist Helpline',bn:'ট্যুরিস্ট হেল্পলাইন',sub:'24x7 Travel Support',kw:/tourist|\b1363\b|टूरिस्ट|পর্যটক/i,auto:true},
+ {ico:'📞',c:'civic',n:'1291',hi:'सीनियर सिटिज़न हेल्पलाइन',en:'Senior Citizen Helpline',bn:'সিনিয়র সিটিজেন হেল্পলাইন',sub:'Elderly Support',kw:/senior citizen|\b1291\b|बुजुर्ग/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18001234',hi:'स्टेट बैंक ऑफ इंडिया (SBI)',en:'State Bank of India (SBI)',bn:'স্টেট ব্যাংক অফ ইন্ডিয়া (SBI)',sub:'24x7 Toll-Free (Also 1800-11-2211)',kw:/\bsbi\b|state bank|स्टेट बैंक|এসবিআই/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18001600',hi:'HDFC बैंक कस्टमर केयर',en:'HDFC Bank Customer Care',bn:'HDFC ব্যাংক কাস্টমার কেয়ার',sub:'Toll-Free (Also 1800-2600)',kw:/\bhdfc\b|एचडीएफसी/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18002100104',hi:'ICICI बैंक कस्टमर केयर',en:'ICICI Bank Customer Care',bn:'ICICI ব্যাংক কাস্টমার কেয়ার',sub:'Toll-Free Banking Support',kw:/\bicici\b|आईसीआईसीआई/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18001035577',hi:'Axis बैंक कस्टमर केयर',en:'Axis Bank Customer Care',bn:'Axis ব্যাংক কাস্টমার কেয়ার',sub:'Toll-Free / Card Block 1860-419-5555',kw:/\baxis\b|एक्सिस/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18001802222',hi:'पंजाब नेशनल बैंक (PNB)',en:'Punjab National Bank (PNB)',bn:'পাঞ্জাব ন্যাশনাল ব্যাংক (PNB)',sub:'Toll-Free Customer Care',kw:/\bpnb\b|punjab national|पीएनबी|पंजाब नेशनल/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18005700',hi:'बैंक ऑफ बड़ौदा (BoB)',en:'Bank of Baroda (BoB)',bn:'ব্যাংক অফ বরোদা (BoB)',sub:'24x7 Toll-Free',kw:/baroda|\bbob\b|बड़ौदा/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18001033568',hi:'केनरा बैंक (Canara Bank)',en:'Canara Bank Customer Care',bn:'কানাড়া ব্যাংক কাস্টমার কেয়ার',sub:'Toll-Free Support',kw:/canara|केनरा/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18602662666',hi:'कोटक महिंद्रा बैंक',en:'Kotak Mahindra Bank',bn:'কোটাক মাহিন্দ্রা ব্যাংক',sub:'Customer Care (Also 1800-209-0000)',kw:/kotak|कोटक/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18002586400',hi:'यूनियन बैंक ऑफ इंडिया',en:'Union Bank of India',bn:'ইউনিয়ন ব্যাংক অফ ইন্ডিয়া',sub:'Toll-Free Support',kw:/union bank|यूनियन बैंक/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18002669970',hi:'IDFC First बैंक',en:'IDFC First Bank',bn:'IDFC First ব্যাংক',sub:'Toll-Free Support',kw:/idfc|आईडीएफसी/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18602108887',hi:'IndusInd बैंक',en:'IndusInd Bank',bn:'IndusInd ব্যাংক',sub:'Customer Support',kw:/indusind|इंडसइंड/i,auto:true},
+ {ico:'🏦',c:'bank',n:'180030001113',hi:'YES बैंक',en:'YES Bank Customer Care',bn:'YES ব্যাংক কাস্টমার কেয়ার',sub:'Toll-Free Support',kw:/yes bank|यस बैंक/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18002669520',hi:'फेडरल बैंक (Federal Bank)',en:'Federal Bank',bn:'ফেডারেল ব্যাংক',sub:'Toll-Free Support',kw:/federal bank|फेडरल बैंक/i,auto:true},
+ {ico:'🚑',c:'emg',n:'102',hi:'जननी / मातृ-शिशु एम्बुलेंस',en:'Pregnancy & Child Ambulance',bn:'মাতৃ ও শিশু অ্যাম্বুলেন্স',sub:'Free Govt Ambulance',kw:/\b102\b|pregnancy|delivery|गर्भवती|प्रसव/i,auto:true},
+  {ico:'🧠',c:'emg',n:'14416',hi:'टेली-मानस (मानसिक स्वास्थ्य)',en:'Tele-MANAS Mental Health',bn:'টেলি-মানস (মানসিক স্বাস্থ্য)',sub:'24x7 Free Counselling',kw:/14416|mental|depression|suicide|stress|मानसिक|तनाव|डिप्रेशन|আত্মহত্যা|মানসিক/i,auto:true},
+ {ico:'🚑',c:'emg',n:'104',hi:'स्वास्थ्य और ब्लड बैंक हेल्पलाइन',en:'Health & Blood Bank Helpline',bn:'স্বাস্থ্য ও ব্লাড ব্যাংক হেল্পলাইন',sub:'Medical & Blood Info',kw:/\b104\b|blood|खून चाहिए|रक्त|ব্লাড/i,auto:true},
+ {ico:'📞',c:'emg',n:'1066',hi:'एंटी-पॉइज़न (ज़हर) हेल्पलाइन',en:'Anti-Poison Helpline',bn:'বিষক্রিয়া হেল্পলাইন',sub:'Poison Emergency',kw:/1066|poison|ज़हर|जहर|বিষ/i,auto:true},
+ {ico:'📞',c:'emg',n:'1097',hi:'राष्ट्रीय एड्स (AIDS) हेल्पलाइन',en:'National AIDS Helpline',bn:'জাতীয় এইডস হেল্পলাইন',sub:'NACO Toll-Free',kw:/1097|aids|hiv/i,auto:true},
+ {ico:'🛣️',c:'emg',n:'1073',hi:'ट्रैफिक और रोड एक्सीडेंट',en:'Traffic & Road Accident',bn:'ট্রাফিক ও রোড অ্যাক্সিডেন্ট',sub:'Traffic Police Helpline',kw:/1073|traffic|ट्रैफिक|जाम/i,auto:true},
+ {ico:'📞',c:'emg',n:'1070',hi:'प्राकृतिक आपदा राहत (NDRF)',en:'Natural Calamity Relief',bn:'প্রাকৃতিক দুর্যোগ ত্রাণ',sub:'Relief Commissioner',kw:/1070|calamity|cyclone|तूफान|चक्रवात/i,auto:true},
+ {ico:'👩',c:'emg',n:'1094',hi:'लापता बच्चा / महिला पुलिस',en:'Missing Child & Women',bn:'নিখোঁজ শিশু ও মহিলা',sub:'DCP Missing Desk',kw:/1094|missing|लापता|गुमशुदा|खो गया/i,auto:true},
+ {ico:'📞',c:'emg',n:'1031',hi:'भ्रष्टाचार निरोधक (Anti-Corruption)',en:'Anti-Corruption Helpline',bn:'দুর্নীতি দমন হেল্পলাইন',sub:'Bribe / Vigilance',kw:/1031|corruption|bribe|रिश्वत|भ्रष्टाचार/i,auto:true},
+ {ico:'🚆',c:'civic',n:'14646',hi:'IRCTC रेल टिकट कस्टमर केयर',en:'IRCTC Rail Ticket Support',bn:'IRCTC রেল টিকিট সাপোর্ট',sub:'Ticket / Refund / TDR',kw:/irctc|14646|ticket|टिकट|রিফান্ড/i,auto:true},
+ {ico:'🪪',c:'civic',n:'1947',hi:'आधार कार्ड (UIDAI) हेल्पलाइन',en:'Aadhaar (UIDAI) Helpline',bn:'আধার কার্ড (UIDAI) হেল্পলাইন',sub:'24x7 Toll-Free',kw:/aadhaar|aadhar|uidai|1947|आधार|আধার/i,auto:true},
+ {ico:'🪪',c:'civic',n:'1950',hi:'वोटर कार्ड (ECI) हेल्पलाइन',en:'Voter Helpline (ECI)',bn:'ভোটার হেল্পলাইন (ECI)',sub:'Election Commission',kw:/voter|election|1950|वोटर|चुनाव|ভোটার/i,auto:true},
+ {ico:'🪪',c:'civic',n:'18002581800',hi:'पासपोर्ट सेवा कॉल सेंटर',en:'Passport Seva Call Centre',bn:'পাসপোর্ট সেবা কল সেন্টার',sub:'Ministry of External Affairs',kw:/passport|पासपोर्ट|পাসপোর্ট/i,auto:true},
+ {ico:'🚑',c:'civic',n:'14555',hi:'आयुष्मान भारत (PM-JAY) कार्ड',en:'Ayushman Bharat (PM-JAY)',bn:'আয়ুষ্মান ভারত (PM-JAY)',sub:'Health Insurance Scheme',kw:/ayushman|pmjay|14555|आयुष्मान|আয়ুষ্মান/i,auto:true},
+ {ico:'🌾',c:'civic',n:'1551',hi:'किसान कॉल सेंटर (KCC)',en:'Kisan Call Centre',bn:'কিসান কল সেন্টার',sub:'Agriculture Support',kw:/kisan|farmer|1551|किसान|खेती|কৃষক/i,auto:true},
+ {ico:'📞',c:'civic',n:'155255',hi:'IRDAI बीमा (Insurance) शिकायत',en:'IRDAI Insurance Helpline',bn:'IRDAI বীমা হেল্পলাইন',sub:'Insurance Regulatory',kw:/irdai|insurance|155255|बीमा/i,auto:true},
+ {ico:'🏦',c:'bank',n:'1800220229',hi:'बैंक ऑफ इंडिया (BOI)',en:'Bank of India (BOI)',bn:'ব্যাংক অফ ইন্ডিয়া (BOI)',sub:'24x7 Toll-Free (Also 1800-103-1906)',kw:/bank of india|\bboi\b|बैंक ऑफ इंडिया/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18001700',hi:'इंडियन बैंक (Indian Bank)',en:'Indian Bank Customer Care',bn:'ইন্ডিয়ান ব্যাংক কাস্টমার কেয়ার',sub:'24x7 Toll-Free',kw:/indian bank|इंडियन बैंक/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18003030',hi:'सेंट्रल बैंक ऑफ इंडिया',en:'Central Bank of India',bn:'সেন্ট্রাল ব্যাংক অফ ইন্ডিয়া',sub:'24x7 Toll-Free',kw:/central bank|सेंट्रल बैंक/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18008904445',hi:'इंडियन ओवरसीज बैंक (IOB)',en:'Indian Overseas Bank (IOB)',bn:'ইন্ডিয়ান ওভারসিজ ব্যাংক (IOB)',sub:'Toll-Free (Also 1800-425-4445)',kw:/\biob\b|overseas bank|ओवरसीज बैंक/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18008910',hi:'यूको बैंक (UCO Bank)',en:'UCO Bank Customer Care',bn:'ইউকো ব্যাংক কাস্টমার কেয়ার',sub:'Toll-Free Support',kw:/\buco\b|यूको बैंक/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18002588181',hi:'बंधन बैंक (Bandhan Bank)',en:'Bandhan Bank Customer Care',bn:'বন্ধন ব্যাংক কাস্টমার কেয়ার',sub:'Toll-Free Support',kw:/bandhan|बंधन बैंक|বন্ধন ব্যাংক/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18002334526',hi:'बैंक ऑफ महाराष्ट्र',en:'Bank of Maharashtra',bn:'ব্যাংক অফ মহারাষ্ট্র',sub:'Toll-Free Support',kw:/maharashtra|महाराष्ट्र/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18002094324',hi:'IDBI बैंक कस्टमर केयर',en:'IDBI Bank Customer Care',bn:'IDBI ব্যাংক কাস্টমার কেয়ার',sub:'Toll-Free Support',kw:/\bidbi\b|आईडीबीआई/i,auto:true},
+ {ico:'🏦',c:'bank',n:'1800120616161',hi:'RBL बैंक कस्टमर केयर',en:'RBL Bank Customer Care',bn:'RBL ব্যাংক কাস্টমার কেয়ার',sub:'Toll-Free Support',kw:/\brbl\b|आरबीएल/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18002587300',hi:'AU स्मॉल फाइनेंस बैंक',en:'AU Small Finance Bank',bn:'AU স্মল ফিন্যান্স ব্যাংক',sub:'Toll-Free Support',kw:/au bank|au small|एयू बैंक/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18004251809',hi:'साउथ इंडियन बैंक',en:'South Indian Bank',bn:'সাউথ ইন্ডিয়ান ব্যাংক',sub:'Toll-Free Support',kw:/south indian|साउथ इंडियन/i,auto:true},
+ {ico:'🏦',c:'bank',n:'155299',hi:'इंडिया पोस्ट पेमेंट्स बैंक (IPPB)',en:'India Post Payments Bank',bn:'ইন্ডিয়া পোস্ট পেমেন্টস ব্যাংক',sub:'Phone Banking 155299',kw:/ippb|india post|पोस्ट पेमेंट/i,auto:true},
+ {ico:'🏦',c:'bank',n:'8800688006',hi:'एयरटेल पेमेंट्स बैंक',en:'Airtel Payments Bank',bn:'এয়ারটেল পেমেন্টস ব্যাংক',sub:'Customer Support (Also 400)',kw:/airtel bank|airtel payments|एयरटेल पेमेंट/i,auto:true},
+ {ico:'🏦',c:'bank',n:'18001204210',hi:'पेटीएम पेमेंट्स बैंक (Paytm)',en:'Paytm Payments Bank',bn:'পেটিএম পেমেন্টস ব্যাংক',sub:'Toll-Free Support',kw:/paytm bank|paytm payments|पेटीएम बैंक/i,auto:true},
+ {ico:'⚖️',c:'civic',n:'15100',hi:'नालसा मुफ़्त कानूनी / वकील सहायता (NALSA)',en:'NALSA Free Legal Aid & Lawyer',bn:'নালসা বিনামূল্যে আইনি ও উকিল সহায়তা',sub:'Court / Advocate / Legal Help',kw:/legal|lawyer|advocate|court|nalsa|15100|वकील|कोर्ट|अदालत|कानूनी|मुकदमा|जमानत|কোর্ট|উকিল|আইন/i,auto:true},
+ {ico:'⚡',c:'civic',n:'1912',hi:'बिजली विभाग शिकायत (All India)',en:'Electricity Complaint Helpline',bn:'বিদ্যুৎ অভিযোগ হেল্পলাইন',sub:'Power Outage / Fault',kw:/electricity|power cut|bijli|1912|बिजली|लाइट|करंट|मीटर|বিদ্যুৎ|কারেন্ট/i,auto:true},
+ {ico:'🪪',c:'civic',n:'18001801961',hi:'इनकम टैक्स / पैन कार्ड सहायता',en:'Income Tax & PAN Helpline',bn:'ইনকাম ট্যাক্স ও প্যান হেল্পলাইন',sub:'Aaykar Sampark Kendra',kw:/income tax|pan card|itr|1961|इनकम टैक्स|पैन कार्ड|প্যান কার্ড/i,auto:true},
+ {ico:'📱',c:'civic',n:'121',hi:'एयरटेल / Airtel Thanks कस्टमर केयर',en:'Airtel / Airtel Thanks Support',bn:'এয়ারটেল কাস্টমার কেয়ার',sub:'Airtel Queries (198 Complaints)',kw:/airtel|airtel thanks|एयरटेल|এয়ারটেল/i,auto:true},
+ {ico:'📱',c:'civic',n:'199',hi:'वोडाफोन आइडिया (Vi) कस्टमर केयर',en:'Vodafone Idea (Vi) Support',bn:'ভোডাফোন আইডিয়া (Vi) সাপোর্ট',sub:'Vi Support (198 Complaints)',kw:/vodafone|\bvi\b|idea|वोडाफोन|आइडिया|ভোডাফোন/i,auto:true},
+ {ico:'📱',c:'civic',n:'198',hi:'जियो / टेलीकॉम नेटवर्क शिकायत',en:'Jio / Telecom Network Complaint',bn:'জিও / টেলিকম অভিযোগ',sub:'All-India Telecom Complaint',kw:/\bjio\b|jiofiber|sim|network|जियो|सिम|नेटवर्क|জিও/i,auto:true},
+ {ico:'🏍️',c:'civic',n:'18001800016',hi:'हीरो मोटोकॉर्प (Hero) बाइक सपोर्ट',en:'Hero MotoCorp Bike Support',bn:'হিরো মোটোকর্প সাপোর্ট',sub:'Hero Roadside & Service',kw:/\bhero\b|splendor|हीरो|बाइक|হিরো/i,auto:true},
+ {ico:'🏍️',c:'civic',n:'18002332453',hi:'बजाज ऑटो (Bajaj) कस्टमर केयर',en:'Bajaj Auto Bike & Showroom Support',bn:'বাজাজ অটো কাস্টমার কেয়ার',sub:'Bajaj Service & Support',kw:/bajaj|pulsar|chetak|बजाज|पल्सर|বাজাজ/i,auto:true},
+ {ico:'🚗',c:'civic',n:'18001021800',hi:'मारुति सुजुकी कार रोडसाइड हेल्प',en:'Maruti Suzuki Car Roadside Assist',bn:'মারুতি সুজুকি কার হেল্পলাইন',sub:'24x7 Car Support',kw:/maruti|suzuki|मारुति|सुजुकी|মারুতি|সুজুকি|मारुती/i,auto:true},
+ {ico:'🚗',c:'civic',n:'18001024645',hi:'हुंडई (Hyundai) कार रोडसाइड हेल्प',en:'Hyundai 24x7 Road Assist',bn:'হুন্ডাই কার সাপোর্ট',sub:'24x7 Car Assistance',kw:/hyundai|हुंडई|হুন্ডাই/i,auto:true},
+ {ico:'🚗',c:'civic',n:'18002097979',hi:'टाटा मोटर्स (Tata) कार हेल्पलाइन',en:'Tata Motors Car Assistance',bn:'টাটা মোটরস হেল্পলাইন',sub:'24x7 Vehicle Support',kw:/tata motors|tata car|टाटा कार|टाटा मोटर्स/i,auto:true},
+ {ico:'🚗',c:'civic',n:'18002096006',hi:'महिंद्रा (Mahindra) कार रोडसाइड हेल्प',en:'Mahindra Car Roadside Assist',bn:'মাহিন্দ্রা কার সাপোর্ট',sub:'Vehicle Roadside Help',kw:/mahindra|scorpio|thar|महिंद्रा/i,auto:true},
+ {ico:'🚗',c:'civic',n:'18001033121',hi:'होंडा कार (Honda) रोडसाइड हेल्प',en:'Honda Cars Roadside Assist',bn:'হোন্ডা কার সাপোর্ট',sub:'Car Support India',kw:/honda|होंडा|হোন্ডা/i,auto:true},
+ {ico:'🚗',c:'civic',n:'18001025001',hi:'टोयोटा (Toyota) कार रोडसाइड हेल्प',en:'Toyota Roadside Assistance',bn:'টয়োটা কার সাপোর্ট',sub:'24x7 Car Help',kw:/toyota|टोयोटा/i,auto:true},
+ {ico:'🌾',c:'civic',n:'155261',hi:'पीएम-किसान (PM-KISAN) ग्रामीण मदद',en:'PM-KISAN Farmer Helpline',bn:'পিএম-কিসান গ্রামীণ হেল্পলাইন',sub:'Rural Farmer Support',kw:/pm kisan|pmkisan|ग्रामीण|गाँव|गांव|पंचायत|panchayat|rural|village|গ্রাম|পঞ্চায়েত/i,auto:true},
+ {ico:'🌾',c:'civic',n:'14447',hi:'प्रधानमंत्री फसल बीमा हेल्पलाइन',en:'Crop Insurance (PMFBY) Helpline',bn:'ফসল বীমা হেল্পলাইন',sub:'Kisan Crop Loss Support',kw:/fasal|crop|bima|14447|फसल|बीमा|খেতি/i,auto:true},
+ {ico:'🎓',c:'civic',n:'18001805522',hi:'यूनिवर्सिटी / कॉलेज एंटी-रैगिंग (UGC)',en:'University & College Anti-Ragging',bn:'বিশ্ববিদ্যালয় ও কলেজ অ্যান্টি-র‍্যাগিং',sub:'24x7 UGC Student Helpline',kw:/university|college|ragging|ugc|यूनिवर्सिटी|कॉलेज|रैगिंग|विश्वविद्यालय|কলেজ|বিশ্ববিদ্যালয়/i,auto:true},
+ {ico:'🏫',c:'civic',n:'1800118002',hi:'स्कूल / CBSE छात्र हेल्पलाइन',en:'School & CBSE Student Helpline',bn:'স্কুল ও CBSE ছাত্র হেল্পলাইন',sub:'Exam & School Support',kw:/school|cbse|student|exam|स्कूल|विद्यालय|परीक्षा|छात्र|স্কুল/i,auto:true},
+ {ico:'🏎️',c:'civic',n:'+911143430000',hi:'फेरारी (Ferrari) इंडिया सपोर्ट',en:'Ferrari India Customer Care',bn:'ফেরারি ইন্ডিয়া সাপোর্ট',sub:'Ferrari Official India',kw:/ferrari|farari|फेरारी|फरारी|फ़ेरारी|ফেরারি/i,auto:true},
+ {ico:'🏎️',c:'civic',n:'+919711300700',hi:'लैंबॉर्गिनी (Lamborghini) इंडिया सपोर्ट',en:'Lamborghini India Customer Care',bn:'ল্যাম্বরগিনি ইন্ডিয়া সাপোর্ট',sub:'Lamborghini Official India',kw:/lamborghini|lamborgini|लैंबॉर्गिनी|लैम्बॉर्गिनी|लेम्बोर्गिनी|लम्बोर्गिनी|लैंबोर्गिनी|ল্যাম্বরগিনি/i,auto:true},
+ {ico:'🏎️',c:'civic',n:'18001036911',hi:'पोर्श (Porsche) 24x7 इंडिया असिस्टेंस',en:'Porsche India 24x7 Assistance',bn:'পোরশে ইন্ডিয়া সাপোর্ট',sub:'24x7 Porsche Roadside',kw:/porsche|porshe|पोर्श|पोर्शे|পোরশে/i,auto:true},
+ {ico:'🚘',c:'civic',n:'18001032211',hi:'BMW इंडिया रोडसाइड असिस्टेंस',en:'BMW India Roadside Assist',bn:'BMW ইন্ডিয়া সাপোর্ট',sub:'Luxury Car Support',kw:/\bbmw\b|बीएमडब्ल्यू|বিএমডব্লিউ/i,auto:true},
+ {ico:'🚘',c:'civic',n:'18001029222',hi:'मर्सिडीज़-बेंज (Mercedes) इंडिया सपोर्ट',en:'Mercedes-Benz India Support',bn:'মার্সিডিজ বেঞ্জ ইন্ডিয়া',sub:'24x7 Luxury Support',kw:/mercedes|benz|मर्सिडीज|मर्सिडीज़|मर्सिडीस|মার্সিডিজ/i,auto:true},
+ {ico:'🚘',c:'civic',n:'18001036800',hi:'ऑडी (Audi) इंडिया रोडसाइड असिस्टेंस',en:'Audi India Roadside Assist',bn:'অডি ইন্ডিয়া সাপোর্ট',sub:'Audi 24x7 Support',kw:/\baudi\b|ऑडी|অডি/i,auto:true},
+ {ico:'🚘',c:'civic',n:'18002093200',hi:'जगुआर लैंड रोवर (Jaguar/Land Rover)',en:'Jaguar Land Rover India',bn:'জাগুয়ার ল্যান্ড রোভার',sub:'JLR Roadside Assist',kw:/jaguar|land rover|range rover|जगुआर|लैंड रोवर|रेंज रोवर/i,auto:true},
+ {ico:'🚘',c:'civic',n:'18001029100',hi:'वोल्वो (Volvo) इंडिया रोडसाइड असिस्टेंस',en:'Volvo India Roadside Assist',bn:'ভলভো ইন্ডিয়া সাপোর্ট',sub:'Volvo Car Support',kw:/volvo|वोल्वो/i,auto:true},
+ {ico:'🚗',c:'civic',n:'18002094646',hi:'स्कोडा (Skoda) इंडिया सपोर्ट',en:'Skoda India Roadside Assist',bn:'স্কোডা ইন্ডিয়া সাপোর্ট',sub:'24x7 Car Support',kw:/skoda|स्कोडा/i,auto:true},
+ {ico:'🚗',c:'civic',n:'18001021155',hi:'फॉक्सवैगन (Volkswagen) इंडिया सपोर्ट',en:'Volkswagen India Roadside',bn:'ফক্সওয়াগন ইন্ডিয়া সাপোর্ট',sub:'VW Roadside Assist',kw:/volkswagen|\bvw\b|फॉक्सवैगन/i,auto:true},
+ {ico:'🚗',c:'civic',n:'18001085000',hi:'किआ (Kia) इंडिया सर्विस हेल्पलाइन',en:'Kia India Service Helpline',bn:'কিয়া ইন্ডিয়া সার্ভিস',sub:'Kia Care & Roadside',kw:/\bkia\b|किआ/i,auto:true}
+];
+function makeCallOrDial(num){
+ $('st').textContent='📞 '+num+' ...';
+ var nat=getNative();
+ if(nat&&typeof nat.makeCall==='function'){try{nat.makeCall(num);return}catch(e){}}
+ try{
+  var a=document.createElement('a');a.href='tel:'+num;a.style.display='none';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+ }catch(e){try{window.location.href='tel:'+num}catch(ex){}}
+}
+function matchHelpline(t){
+ var best=null,bestScore=-1,bestPos=-1;
+ var intentRe=/call|dial|phone|number|need|chahiye|zaroorat|jarurat|showroom|support|care|helpline|कॉल|फोन|फ़ोन|नंबर|चाहिए|ज़रूरत|जरूरत|शोरूम|सपोर्ट|মদদ|কল|নম্বর|দরকার/i;
+ for(var i=0;i<HL.length;i++){
+  var m=t.match(HL[i].kw);
+  if(m){
+   var start=Math.max(0,m.index-30),end=Math.min(t.length,m.index+m[0].length+35);
+   var ctx=t.slice(start,end);
+   var score=10+(intentRe.test(ctx)?15:0)+(HL[i].n!=='112'?5:0);
+   if(score>bestScore||(score===bestScore&&m.index>=bestPos)){
+    bestScore=score;bestPos=m.index;best=HL[i];
+   }
+  }
+ }
+ return best;
+}
+
+/* ---------- Auto-Connect Helper ---------- */
+function autoConnect(t){
+ var cs=contacts(),target=null,s=L[cur];
+ if(cs.length){
+  var low=t.toLowerCase();
+  for(var i=0;i<cs.length;i++){
+   if(cs[i].name&&low.indexOf(cs[i].name.toLowerCase())!==-1){target=cs[i];break}
+  }
+  if(!target)target=cs[0];
+ }
+ if(!emg)startEmg(t,true);
+ if(target){
+  var label=(target.name?target.name+' ('+target.n+')':target.n);
+  say(s.connectTry(label),function(){
+   var nat=getNative();
+   if(nat&&typeof nat.makeCall==='function'){try{nat.makeCall(target.n);return}catch(e){}}
+   try{window.location.href='tel:'+target.n}catch(e){}
+  });
+ }else{
+  say(s.noConnect,function(){
+   var nat=getNative();
+   if(nat&&typeof nat.makeCall==='function'){try{nat.makeCall('112');return}catch(e){}}
+   try{window.location.href='tel:112'}catch(e){}
+  });
+ }
+}
+
+/* ---------- 100% Trained Intent & Situational Engine ---------- */
+var SOS=/\bhelp\b|\baag\b|आग|फायर|please help|emergency|accident|following me|trapped|danger|robber|stuck|panic|connect|\bmadad\b|\bbachao\b|\bbachaao\b|\bkhatra\b|\bsahajjo\b|\bbipod\b|हेल्प|मदद|बचाओ|बचा लो|इमरजेंसी|एक्सीडेंट|पीछा|पीछे पड़|फँस|फंस|फस गया|फस गई|चोर|लूट|हमला|ख़तरा|खतरा|कनेक्ट|বাঁচাও|সাহায্য|বিপদ|জরুরি|এমারজেন্সি|ইমার্জেন্সি|দুর্ঘটনা|অ্যাক্সিডেন্ট|এক্সিডেন্ট|পিছু|আটকে|ডাকাত|চোর|কানেক্ট/i;
+var CONNECT=/connect|कनेक्ट|कॉल कर|कॉल लगा|फोन लगा|फ़ोन लगा|बात करा|बताओ किसी को|call now|dial|call someone|কানেক্ট|কল কর|ফোন কর/i;
+
+function gi(t){
+ if(/follow|पीछा|पीछे|পিছু/i.test(t))return 0;
+ if(/accident|चोट|खून|तबीयत|एक्सीडेंट|दुर्घटना|দুর্ঘটনা|অ্যাক্সিডেন্ট|এক্সিডেন্ট/i.test(t))return 1;
+ if(/trapped|फँस|फंस|फस गया|फस गई|आटके|আটকে|stuck/i.test(t))return 2;
+ if(/robber|चोर|लूट|हमला|ডাকাত|চোর|হামলা/i.test(t))return 3;
+ return 4;
+}
+
+function matchContact(t){
+ var cs=contacts(),low=t.toLowerCase(),best=null,bestPos=-1;
+ for(var i=0;i<cs.length;i++){
+  var nm=(cs[i].name||'').trim().toLowerCase();
+  if(nm.length>=2){
+   var idx=low.indexOf(nm);
+   if(idx!==-1&&idx>=bestPos){bestPos=idx;best=cs[i]}
+  }
+ }
+ if(best)return best;
+ var skip={hey:1,calling:1,call:1,phone:1,karo:1,kardo:1,lagao:1,vani:1,bani:1,vaani:1,help:1,number:1,dial:1,please:1,batao:1,connect:1,ko:1,se:1,pe:1};
+ for(var j=0;j<cs.length;j++){
+  var parts=(cs[j].name||'').trim().toLowerCase().split(/\s+/);
+  for(var k=0;k<parts.length;k++){
+   var w=parts[k];
+   if(w.length>=3&&!skip[w]){
+    var pidx=low.indexOf(w);
+    if(pidx!==-1&&pidx>=bestPos){bestPos=pidx;best=cs[j]}
+   }
+  }
+ }
+ return best;
+}
+function reply(t){
+ var s=L[cur];
+ var mc=matchContact(t);
+ if(mc){
+  var cLabel=(mc.name?mc.name+' ('+mc.n+')':mc.n);
+  var item={ico:'👤',c:'civic',n:mc.n,hi:mc.name||mc.n,en:mc.name||mc.n,bn:mc.name||mc.n};
+  if(!emg){startEmg(t,true,item)}else{setSosTarget('👤',mc.name||mc.n,mc.n);$('sos').scrollIntoView({behavior:'smooth',block:'start'})}
+  say(s.connectTry(cLabel));
+  makeCallOrDial(mc.n);
+  return;
+ }
+ if(pendFall&&!SOS.test(t)&&/ठीक|\bok\b|okay|fine|\byes\b|हाँ|हां|হ্যাঁ|ঠিক/i.test(t)){pendFall=false;clearTimeout(fallT);return say(s.fallOk)}
+ if(/\bstop\b|बंद करो|बंद कर दो|বন্ধ কর/i.test(t))return stopAll(s.bye);
+ if(emg&&/safe|सुरक्षित|नিরাপদ|নিরাপদ|सब ठीक/i.test(t))return endEmg();
+
+ /* Helpline, Cyber Crime, Fire, Ambulance, Gas & Bank Smart Routing */
+ var hl=matchHelpline(t);
+ if(hl){
+  var hName=hl[cur]||hl.en;
+  var ico=hl.ico||'📞';
+  if(!emg){startEmg(t,true,hl)}else{setSosTarget(ico,hName,hl.n);$('sos').scrollIntoView({behavior:'smooth',block:'start'})}
+  say(ico+' '+s.hlReply(hName,hl.n,true));
+  makeCallOrDial(hl.n);
+  return;
+ }
+ /* Direct connect / call command (works both inside and outside emergency mode!) */
+ if(CONNECT.test(t))return autoConnect(t);
+
+ /* Situational safety intelligence */
+ if(/follow|पीछा|पीछे|छेड|छेड़|घूर|stalk|পিছু/i.test(t)){if(!emg)startEmg(t,true);return say(s.followTip)}
+ if(/lost|रास्ता भटक|रास्ता भूल|भटक गया|अंधेरा|अकेला|stranded|রাস্তা হারিয়ে|হারিয়ে/i.test(t)){if(!emg)startEmg(t,true);return say(s.lostTip)}
+ if(/hurt|injury|blood|bleed|चोट|खून|तबीयत|दर्द|बेहोश|অসুস্থ|চোট|রক্ত/i.test(t)){if(!emg)startEmg(t,true);return say(s.medTip)}
+ if(/fire|gas|smoke|आग|गैस|धुआँ|धुआं|আগুন|গ্যাস/i.test(t)){if(!emg)startEmg(t,true);return say(s.fireTip)}
+
+ /* Hidden Human Brain: distinguish bare 'help/madad' from acute crisis */
+ var ACUTE=/\baag\b|आग|फायर|accident|following me|trapped|danger|robber|stuck|panic|\bbachao\b|\bbachaao\b|\bkhatra\b|बचाओ|बचा लो|इमरजेंसी|emergency|एक्सीडेंट|पीछा|पीछे पड़|फँस|फंस|फस गया|फस गई|चोर|लूट|हमला|ख़तरा|खतरा|বাঁচাও|বিপদ|জরুরি|এমারজেন্সি|ইমার্জেন্সি|দুর্ঘটনা|অ্যাক্সিডেন্ট|এক্সিডেন্ট|পিছু|আটকে|ডাকাত|চোর/i;
+ if(SOS.test(t)){
+  if(!emg&&!ACUTE.test(t)){return say(s.askHelp)}
+  if(!emg)return startEmg(t);
+  return say(s.emg(contacts().length>0));
+ }
+
+ /* Language switch by voice */
+ if(/change language|भाषा बदल|ভাষা বদল|speak english|अंग्रेजी|हिंदी बोल|বাংলায়/i.test(t)){
+  var nextL=/english|अंग्रेजी/i.test(t)?'en':/हिंदी|hindi/i.test(t)?'hi':/বাংলা|bengali/i.test(t)?'bn':{hi:'en',en:'bn',bn:'hi'}[cur];
+  setLang(nextL);return say(L[nextL].hello[0]);
+ }
+
+ say(pick(s.fb));
+}
+
+/* ---------- इमरजेंसी ---------- */
+var lastEmgText='';
+function drawEmgLinks(link){
+ var s=L[cur],cs=contacts(),ns=cs.map(function(c){return c.n});
+ $('loc').textContent=link?s.locO:s.locN;
+ var bodyText=s.sms(uname(),lastEmgText,s.g[gi(lastEmgText)],link);
+ $('smsA').href=ns.length?'sms:'+ns.join(',')+'?body='+encodeURIComponent(bodyText):'#no-contacts';
+ $('smsList').innerHTML='';
+ cs.forEach(function(c){
+  var a=document.createElement('a');
+  a.className='btn alt sm';
+  a.href='sms:'+c.n+'?body='+encodeURIComponent(bodyText);
+  a.textContent=s.smsOne+(c.name?c.name+' · ':'')+c.n;
+  $('smsList').appendChild(a);
+ });
+ $('calls').innerHTML='';
+ cs.forEach(function(c){
+  var a=document.createElement('a');
+  a.className='btn alt';
+  a.href='tel:'+c.n;
+  a.textContent='📞 '+(c.name?c.name+' · ':'')+c.n;
+  $('calls').appendChild(a);
+ });
+}
+function fetchEmgLoc(){
+ $('loc').textContent=L[cur].locF;
+ if(navigator.geolocation){
+  navigator.geolocation.getCurrentPosition(
+   function(p){
+    var gl='https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude;
+    drawEmgLinks(gl);
+    var nat=getNative(),cs=contacts();
+    if(nat&&typeof nat.sendSMS==='function'&&cs.length){
+     try{
+      var ns=cs.map(function(c){return c.n}).join(',');
+      var msg=L[cur].sms(uname(),lastEmgText,L[cur].g[gi(lastEmgText)],gl);
+      nat.sendSMS(ns,msg);$('st').textContent=L[cur].autoSmsSent;
+     }catch(e){}
+    }
+   },
+   function(){drawEmgLinks(null)},
+   {enableHighAccuracy:true,timeout:9000,maximumAge:30000}
+  );
+ }else{drawEmgLinks(null)}
+}
+function setSosTarget(ico,title,num){
+ $('sosTitle').textContent=ico+' '+title;
+ $('sosCall').href='tel:'+num;
+ $('sosCall').textContent=ico+' '+num+' कॉल';
+ if(cur==='en')$('sosCall').textContent=ico+' Call '+num;
+ if(cur==='bn')$('sosCall').textContent=ico+' '+num+' কল';
+ $('sosCall').onclick=function(e){var nat=getNative();if(nat&&typeof nat.makeCall==='function'){e.preventDefault();nat.makeCall(num)}};
+}
+function startEmg(t,quiet,hlItem){
+ pendFall=false;emg=true;lastEmgText=t;document.body.classList.add('emg');$('sos').classList.add('on');orb('sos');mode();
+ playFx('sos');
+ $('sos').scrollIntoView({behavior:'smooth',block:'start'});
+ var s=L[cur],cs=contacts();
+ if(hlItem){setSosTarget(hlItem.ico||'📞',hlItem[cur]||hlItem.en,hlItem.n)}
+ else{setSosTarget('🚨',s.sosT.replace('🚨 ',''),'112')}
+ if(!quiet)say(s.emg(cs.length>0));
+ $('scr').textContent=s.cs(uname());
+ drawEmgLinks(null);fetchEmgLoc();
+ if(navigator.vibrate)navigator.vibrate([300,150,300]);
+}
+$('smsA').onclick=function(e){
+ if(!contacts().length){e.preventDefault();$('st').textContent=L[cur].noContSms;tab(1)}
+};
+$('reloc').onclick=fetchEmgLoc;
+
+/* Siren using Web Audio API */
+var sirenCtx=null,sirenTimer=null;
+function stopSiren(){
+ if(sirenTimer){clearInterval(sirenTimer);sirenTimer=null}
+ if(sirenCtx){try{sirenCtx.close()}catch(e){}sirenCtx=null}
+ $('siren').classList.remove('siren-on');
+ $('siren').textContent=L[cur].sirenOn;
+}
+$('siren').onclick=function(){
+ if(sirenTimer){stopSiren();return}
+ var AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+ sirenCtx=new AC();
+ var high=true;
+ function beep(){
+  if(!sirenCtx)return;
+  var o=sirenCtx.createOscillator(),g=sirenCtx.createGain();
+  o.type='sawtooth';o.frequency.value=high?960:680;high=!high;
+  g.gain.value=0.35;
+  o.connect(g);g.connect(sirenCtx.destination);
+  o.start();o.stop(sirenCtx.currentTime+0.25);
+ }
+ beep();sirenTimer=setInterval(beep,280);
+ $('siren').classList.add('siren-on');
+ $('siren').textContent=L[cur].sirenOff;
+};
+
+function endEmg(){stopSiren();emg=false;document.body.classList.remove('emg');$('sos').classList.remove('on');orb(active?'listen':'');mode();say(L[cur].safeEnd)}
+$('safe').onclick=endEmg;
+$('plays').onclick=function(){ttsBad=false;say(L[cur].cs(uname()),null,false)};
+
+/* ---------- माइक ---------- */
+var idleT=null,nz=0,recOn=false,buf='',bufT=null,ttsBad=false;
+function nudge(){clearTimeout(idleT);if(!active||nz>=1)return;idleT=setTimeout(function(){if(active&&!speaking&&!emg){nz++;say(pick(L[cur].nudge))}},25000)}
+var wl=null;
+function lock(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}catch(e){}}
+function unlock(){try{wl&&wl.release();wl=null}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&active){lock();if(!speaking)startRec()}});
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function startRec(){
+ if(!active||speaking||!SR)return;
+ try{rec&&rec.abort()}catch(e){}
+ rec=new SR();rec.lang=L[cur].sr;rec.continuous=false;rec.interimResults=true;
+ rec.onstart=function(){recOn=true;orb(emg?'listen sos':'listen');$('st').textContent=L[cur].hear};
+ rec.onsoundstart=function(){$('st').textContent=L[cur].got};
+ rec.onresult=function(e){if(speaking)return;var r=e.results[e.results.length-1],t=r[0].transcript.trim();if(!r.isFinal){$('st').textContent='🎙️ '+(buf?buf+' ':'')+t;return}if(!t)return;nz=0;buf=(buf?buf+' ':'')+t;clearTimeout(bufT);var urgent=SOS.test(buf)||matchHelpline(buf)||matchContact(buf);bufT=setTimeout(function(){var q=buf;buf='';if(q&&!speaking){playFx('heard');reply(q)}},urgent?150:1300)};
+ rec.onerror=function(e){$('dg').textContent='mic error: '+e.error+' · iframe: '+(window.top!==window);if(e.error==='not-allowed'||e.error==='service-not-allowed'){micDenied()}else if(e.error==='network'||e.error==='audio-capture'){$('st').textContent=L[cur].mice}};
+ rec.onend=function(){if(this!==rec)return;recOn=false;if(active&&!speaking)setTimeout(startRec,60)};
+ try{rec.start()}catch(e){}
+}
+function showFB(){$('fb').style.display='block'}
+function micDenied(){active=false;unlock();orb('');ui();$('st').textContent=L[cur].nomic;$('st').textContent=L[cur].mhelp;showFB()}
+function stopAll(m){active=false;unlock();clearTimeout(bufT);buf='';try{rec&&rec.abort()}catch(e){}say(m,function(){orb(emg?'sos':'');ui()})}
+function turnOn(){
+ if(!SR){$('st').textContent=L[cur].nosr;$('st').textContent=L[cur].mhelp;showFB();return}
+ function go(){active=true;lock();ui();playFx('start');try{speechSynthesis.getVoices()}catch(e){}say(L[cur].intro(ld('nm')))}
+ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){s.getTracks().forEach(function(t){t.stop()});go()}).catch(function(er){$('dg').textContent='mic: '+(er&&er.name)+' · iframe: '+(window.top!==window);micDenied()})}else go();
+}
+$('orb').onclick=function(){active?stopAll(L[cur].bye):turnOn()};
+$('bm').onclick=function(){tab(3);active?stopAll(L[cur].bye):turnOn()};
+$('vt').onclick=function(){ttsBad=false;var vs=speechSynthesis.getVoices();$('dg').textContent='🔊 voices: '+vs.length+' · '+L[cur].sr+': '+(voice()?'OK':'—');say(L[cur].vtm)};
+function sendFallback(){var t=$('fi').value.trim();if(!t)return;$('fi').value='';reply(t)}
+$('fs').onclick=sendFallback;
+$('fi').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendFallback()}});
+
+var sensOn=false,peaks=[],ff=0,fallT=null,pendFall=false;
+function sensUI(){$('sens').textContent=L[cur].sensL+': '+(sensOn?L[cur].on:L[cur].off)}
+function fall(){
+ pendFall=true;if(!active){active=true;lock();ui()}
+ clearTimeout(fallT);
+ say(L[cur].fallQ,function(){
+  clearTimeout(fallT);
+  fallT=setTimeout(function(){if(pendFall){pendFall=false;if(!emg)startEmg(L[cur].fallT)}},15000);
+ });
+}
+function onMotion(e){
+ var a=e.accelerationIncludingGravity;if(!a)return;
+ var m=Math.sqrt((a.x||0)*(a.x||0)+(a.y||0)*(a.y||0)+(a.z||0)*(a.z||0)),now=Date.now();
+ if(m>28){peaks=peaks.filter(function(t){return now-t<2000});if(!peaks.length||now-peaks[peaks.length-1]>180)peaks.push(now);if(peaks.length>=4&&!emg){peaks=[];startEmg(L[cur].shkT);return}}
+ if(m<3){if(!ff)ff=now}else{if(ff&&now-ff>250&&now-ff<1500&&m>25&&!emg&&!pendFall)fall();ff=0}
+}
+$('sens').onclick=function(){
+ if(sensOn){sensOn=false;window.removeEventListener('devicemotion',onMotion);sensUI();return}
+ function go(){sensOn=true;window.addEventListener('devicemotion',onMotion);sensUI();say(L[cur].sensMsg)}
+ if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function'){DeviceMotionEvent.requestPermission().then(function(r){if(r==='granted'){go()}else{$('st').textContent=L[cur].sensDenied}}).catch(function(){$('st').textContent=L[cur].sensDenied})}
+ else if(window.DeviceMotionEvent)go();else $('st').textContent=L[cur].nosens;
+};
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=function(){};
+function tab(n){[1,2,3].forEach(function(i){$('t'+i).classList.toggle('on',i===n);$('b'+i).setAttribute('aria-selected',i===n)});window.scrollTo(0,0)}
+[1,2,3].forEach(function(i){$('b'+i).onclick=function(){tab(i)}});
+$('back1').onclick=function(){tab(3)};
+$('back2').onclick=function(){tab(3)};
+setInterval(function(){if(active&&!speaking&&!recOn)startRec()},3000);
+/* Hidden Quick-Trigger: 3x Bottom Screen Tap + Android Power-Button Triple-Press Hook */
+function quickWakeVaani(){
+ tab(3);
+ try{playFx('start')}catch(e){}
+ if(!active){turnOn()}else if(!speaking){startRec()}
+}
+window.onVaaniPowerTriplePress=quickWakeVaani;
+var natWake=getNative();
+if(natWake&&typeof natWake.enablePowerTriplePress==='function'){try{natWake.enablePowerTriplePress(true)}catch(e){}}
+var botTaps=[];
+document.addEventListener('click',function(e){
+ if(e.target&&e.target.closest&&e.target.closest('button,a,input,label'))return;
+ var y=e.clientY||0,h=window.innerHeight||800;
+ if(y>=h*0.72){
+  var now=Date.now();
+  botTaps=botTaps.filter(function(t){return now-t<900});
+  botTaps.push(now);
+  if(botTaps.length>=3){botTaps=[];quickWakeVaani()}
+ }
+});
+var keyTaps=[];
+document.addEventListener('keydown',function(e){
+ if(e.key==='AudioVolumeDown'||e.key==='AudioVolumeUp'||e.key==='MediaPlayPause'){
+  var now=Date.now();
+  keyTaps=keyTaps.filter(function(t){return now-t<1000});
+  keyTaps.push(now);
+  if(keyTaps.length>=3){keyTaps=[];quickWakeVaani()}
+ }
+});
+ui();tab(contacts().length>=1?3:1);
+})();
+</script>
+</body>
+</html>
